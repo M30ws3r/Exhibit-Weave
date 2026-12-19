@@ -4,11 +4,11 @@ import { audit, getConservator, getSensitive, listExhibitions } from './data/db'
 import { cipherOrUndefined, KvsApiKeyStore } from './data/kvs-stores';
 import { createTasks, isJiraAdmin } from './jira';
 import { forgeFetcher } from './actions';
-import { searchExhibitions } from './sources/exhibitions';
+import { COUNTRY_TZ, searchInputV2, searchSources } from './sources/registry';
 import { ensureReady, scenario, substitutes } from './service';
 import { issueApiKey } from './security/apikeys';
 import { ForbiddenError, toSafeError } from './security/errors';
-import { accountId as accountIdSchema, createTasksInput, forecastInput, objectDetailInput, parse, searchInput, substituteInput } from './security/validate';
+import { accountId as accountIdSchema, createTasksInput, forecastInput, objectDetailInput, parse, substituteInput } from './security/validate';
 
 /** Backend for the Jira global page (UI Kit). Each call is validated, authorised and error-wrapped. */
 
@@ -51,9 +51,8 @@ define('createTasks', async (req) => {
 });
 
 define('searchWorld', async (req) => {
-  const input = parse(searchInput, req.payload);
-  const tz = { US: 'America/Chicago', FR: 'Europe/Paris', KR: 'Asia/Seoul', JP: 'Asia/Tokyo', IT: 'Europe/Rome' }[input.country];
-  return searchExhibitions(input.country, input.query, forgeFetcher, todayIn(tz));
+  const input = parse(searchInputV2, req.payload);
+  return searchSources(input.country, input.query, forgeFetcher, todayIn(COUNTRY_TZ[input.country]));
 });
 
 /** Sensitive fields: only Jira admins or the object's assigned conservator; every read is audited. */

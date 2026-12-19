@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import type { Fetcher } from '../src/sources/exhibitions';
+import { searchParis } from '../src/sources/fr-paris';
+import { fetchText } from '../src/sources/http';
+import { searchItaly } from '../src/sources/it-europeana';
+import { searchJapan } from '../src/sources/jp-tomuco';
+import { searchKorea } from '../src/sources/kr-cultureinfo';
+import { searchInputV2, searchSources } from '../src/sources/registry';
+
+type Call = { url: string; headers?: Record<string, string> };
+function fake(responses: Array<{ status?: number; body: string }>, calls: Call[] = []): Fetcher {
+  let i = 0;
+  return async (url, init) => {
+    calls.push({ url, headers: init?.headers });
+    const r = responses[Math.min(i++, responses.length - 1)]!;
+    const status = r.status ?? 200;
+    return { ok: status < 400, status, text: async () => r.body };
+  };
+}
+
+const KR_XML = `<?xml version="1.0" encoding="UTF-8"?><response><header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+<body><items>
+<item><seq>1</seq><title><![CDATA[근대 수채화 특별전 <b>빛</b>]]></title><startDate>20261201</startDate><endDate>20270228</endDate><place>국립현대미술관</place><realmName>전시</realmName><area>서울</area></item>
+<item><seq>2</seq><title>오페라 갈라</title><startDate>20261220</startDate><endDate>20261220</endDate><place>예술의전당</place><realmName>음악</realmName><area>서울</area></item>
+</items></body></response>`;
+
+test('KR: parses 한눈에보는문화정보 period2 XML, keeps exhibitions only, key never in errors', async () => {
+  const calls: Call[] = [];
+  const r = await searchKorea(fake([{ body: KR_XML }], calls), '수채화', '2026-12-19', { EW_DATA_GO_KR_SERVICE_KEY: 'k+ey/=' });
+  assert.equal(r.available, true);
+  assert.equal(r.items.length, 1);
+  assert.equal(r.items[0]!.title, '근대 수채화 특별전 빛');
+  assert.equal(r.items[0]!.start, '2026-12-01');
+  assert.equal(r.items[0]!.end, '2027-02-28');
+  const u = new URL(calls[0]!.url);
+  assert.equal(u.hostname, 'apis.data.go.kr');
+  assert.equal(u.pathname, '/B553457/cultureinfo/period2');
+  assert.equal(u.searchParams.get('serviceKey'), 'k+ey/='); // URL-encoded on the wire, decoded here
+  assert.equal(u.searchParams.get('from'), '20261219');
+  assert.equal(u.searchParams.get('to'), '20270118');
+  assert.equal(u.searchParams.get('keyword'), '수채화');
+});
+
+test('KR: gateway error (unregistered key) becomes a safe note', async () => {
+  const xml = '<OpenAPI_ServiceResponse><cmmMsgHeader><errMsg>SERVICE ERROR</errMsg><returnAuthMsg>SERVICE_KEY_IS_NOT_REGISTERED_ERROR</returnAuthMsg><returnReasonCode>30</returnReasonCode></cmmMsgHeader></OpenAPI_ServiceResponse>';
+  const r = await searchKorea(fake([{ body: xml }]), '', '2026-12-19', { EW_DATA_GO_KR_SERVICE_KEY: 'secret-key' });
+  assert.equal(r.available, false);
+  assert.match(r.note!, /Service key/);
+  assert.ok(!JSON.stringify(r).includes('secret-key'));
+});
+
+test('KR: unexpected field names are reported, not silently empty', async () => {
+  const xml = '<response><header><resultCode>00</resultCode></header><body><items><item><TITLE_X>a</TITLE_X></item></items></body></response>';
+  const r = await searchKorea(fake([{ body: xml }]), '', '2026-12-19', { EW_DATA_GO_KR_SERVICE_KEY: 'k' });
+  assert.match(r.note!, /did not match/);
+});
+
+test('KR: no key configured', async () => {
+  const r = await searchKorea(fake([{ body: '' }]), '', '2026-12-19', {});
+  assert.equal(r.available, false);
+});
+
+test('FR: falls back when the tag field name is rejected (taxonomy merge)', async () => {
+  const calls: Call[] = [];
+  const ok = JSON.stringify({ results: [{ title: 'Exposition Aquarelles', tags: ['Expositions', 'Peinture'], address_name: 'Petit Palais', date_start: '2026-11-01T10:00:00+00:00', date_end: '2027-03-01T18:00:00+00:00', url: 'https://quefaire.paris.fr/1' }] });
+  const r = await searchParis(fake([{ status: 400, body: '{}' }, { body: ok }], calls), 'aquarelle"; DROP', '2026-12-19');
+  assert.equal(calls.length, 2);
+  assert.equal(new URL(calls[0]!.url).searchParams.get('refine'), 'tags:Expositions');
+  assert.equal(new URL(calls[1]!.url).searchParams.get('refine'), 'qfap_tags:Expositions');
+  assert.ok(!new URL(calls[1]!.url).searchParams.get('where')!.includes('";'));
+  assert.equal(r.items[0]!.venue, 'Petit Palais');
+  assert.equal(r.items[0]!.end, '2027-03-01');
+});
+
+test('FR: full-text fallback keeps only exhibitions', async () => {
+  const body = JSON.stringify({ results: [{ title: 'Concert', tags: ['Musique'] }, { title: 'Grande exposition', tags: [] }] });
+  const r = await searchParis(fake([{ status: 400, body: '{}' }, { status: 400, body: '{}' }, { body }]), '', '2026-12-19');
+  assert.deepEqual(r.items.map((x) => x.title), ['Grande exposition']);
+});
+
+test('JP: ToMuCo JSON-LD, single object or array, English name preferred', async () => {
+  const one = JSON.stringify({ '@id': 'https://museumcollection.tokyo/works/123/', 'schema:name': [{ '@language': 'ja', '@value': '両国花火' }, { '@language': 'en', '@value': 'Fireworks at Ryogoku' }], 'schema:isPartOf': { 'schema:name': 'Edo-Tokyo Museum' }, 'schema:dateCreated': '1858' });
+  const r = await searchJapan(fake([{ body: one }]), '花火');
+  assert.equal(r.kind, 'collections');
+  assert.equal(r.items[0]!.title, 'Fireworks at Ryogoku');
+  assert.equal(r.items[0]!.venue, 'Edo-Tokyo Museum');
+  assert.equal(r.items[0]!.url, 'https://museumcollection.tokyo/works/123/');
+  const many = await searchJapan(fake([{ body: `[${one},${one}]` }]), '花火');
+  assert.equal(many.items.length, 2);
+});
+
+test('IT: Europeana with key in header, falls back to wskey on 401', async () => {
+  const calls: Call[] = [];
+  const body = JSON.stringify({ success: true, items: [{ title: ['Veduta di Venezia'], dataProvider: ['Gallerie dell’Accademia'], year: ['1760'], guid: 'https://www.europeana.eu/item/1/2' }] });
+  const r = await searchItaly(fake([{ status: 401, body: '' }, { body }], calls), 'Venezia', { EW_EUROPEANA_KEY: 'abc' });
+  assert.equal(calls[0]!.headers?.['X-Api-Key'], 'abc');
+  assert.equal(new URL(calls[0]!.url).searchParams.get('wskey'), null);
+  assert.equal(new URL(calls[1]!.url).searchParams.get('wskey'), 'abc');
+  assert.equal(new URL(calls[1]!.url).searchParams.get('qf'), 'COUNTRY:italy');
+  assert.equal(r.items[0]!.title, 'Veduta di Venezia');
+});
+
+test('registry: CN is explicit about why nothing is connected; input schema accepts CN', async () => {
+  const r = await searchSources('CN', '', fake([{ body: '' }]), '2026-12-19');
+  assert.equal(r.available, false);
+  assert.match(r.note!, /trade fairs/);
+  assert.equal(searchInputV2.parse({ country: 'CN' }).query, '');
+  assert.throws(() => searchInputV2.parse({ country: 'XX' }));
+});
+
+test('http: only allowlisted https hosts', async () => {
+  const f = fake([{ body: 'x' }]);
+  await assert.rejects(fetchText(f, 'https://evil.example/'));
+  await assert.rejects(fetchText(f, 'http://api.europeana.eu/'));
+  assert.equal(await fetchText(f, 'https://museumcollection.tokyo/works/'), 'x');
+});

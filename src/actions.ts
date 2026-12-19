@@ -2,10 +2,11 @@ import { fetch } from '@forge/api';
 import { todayIn } from './core/dates';
 import { audit, listExhibitions } from './data/db';
 import { createTasks } from './jira';
-import { searchExhibitions, type Fetcher } from './sources/exhibitions';
+import type { Fetcher } from './sources/exhibitions';
+import { COUNTRY_TZ, searchInputV2, searchSources } from './sources/registry';
 import { ensureReady, scenario, substitutes, summarise } from './service';
 import { toSafeError } from './security/errors';
-import { createTasksInput, forecastInput, parse, searchInput, substituteInput } from './security/validate';
+import { createTasksInput, forecastInput, parse, substituteInput } from './security/validate';
 
 /**
  * Rovo agent actions. The read-only ones are also exposed as MCP tools (rovo:mcp).
@@ -62,7 +63,6 @@ export const createTasksAction = (p: Payload, ctx?: { principal?: { accountId?: 
 
 export const searchWorldAction = (p: Payload) =>
   safely('search-world', async () => {
-    const input = parse(searchInput, p);
-    const tz = { US: 'America/Chicago', FR: 'Europe/Paris', KR: 'Asia/Seoul', JP: 'Asia/Tokyo', IT: 'Europe/Rome' }[input.country];
-    return searchExhibitions(input.country, input.query, forgeFetcher, todayIn(tz));
+    const input = parse(searchInputV2, p);
+    return searchSources(input.country, input.query, forgeFetcher, todayIn(COUNTRY_TZ[input.country]));
   });

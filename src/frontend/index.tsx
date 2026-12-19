@@ -40,7 +40,10 @@ interface Scenario {
   counts: { ok: number; atRisk: number; breach: number }; slots: Plan[]; unresolved: string[];
 }
 interface SafeErr { error: { message: string; ref: string } }
-interface WorldResult { available: boolean; source: string; note?: string; items: { title: string; venue: string; start?: string; end?: string }[] }
+interface WorldResult {
+  available: boolean; source: string; note?: string; kind: 'exhibitions' | 'collections';
+  items: { title: string; venue: string; start?: string; end?: string; dated?: string }[];
+}
 
 /** Typed wrapper: resolvers return either the payload or a SafeErr. */
 async function call<T>(name: string, payload?: Record<string, unknown>): Promise<T | SafeErr> {
@@ -236,8 +239,9 @@ function World() {
     { label: 'United States', value: 'US' },
     { label: 'France (Paris)', value: 'FR' },
     { label: 'Korea', value: 'KR' },
-    { label: 'Japan', value: 'JP' },
-    { label: 'Italy', value: 'IT' },
+    { label: 'Japan (Tokyo collections)', value: 'JP' },
+    { label: 'Italy (collections)', value: 'IT' },
+    { label: 'China', value: 'CN' },
   ];
   const [country, setCountry] = useState('US');
   const [q, setQ] = useState('');
@@ -278,19 +282,23 @@ function World() {
             <Inline space="space.100" alignBlock="center">
               <Text size="small" color="color.text.subtlest">Source: {res.source}</Text>
               <Lozenge>External data</Lozenge>
+              <Lozenge appearance={res.kind === 'collections' ? 'new' : 'inprogress'}>{res.kind === 'collections' ? 'Collection works' : 'Exhibition schedule'}</Lozenge>
             </Inline>
+            {res.note && <Text size="small" color="color.text.subtle">{res.note}</Text>}
             <DynamicTable
-              head={{ cells: ['Exhibition', 'Venue', 'From', 'To'].map((c) => ({ key: c, content: c })) }}
+              head={{
+                cells: (res.kind === 'collections' ? ['Work', 'Held by', 'Date', ''] : ['Exhibition', 'Venue', 'From', 'To']).map((c, i) => ({ key: String(i), content: c })),
+              }}
               rows={res.items.map((it, i) => ({
                 key: String(i),
                 cells: [
                   { key: 't', content: it.title },
                   { key: 'v', content: it.venue },
-                  { key: 's', content: it.start ?? '—' },
-                  { key: 'e', content: it.end ?? '—' },
+                  { key: 's', content: (res.kind === 'collections' ? it.dated : it.start) ?? '—' },
+                  { key: 'e', content: res.kind === 'collections' ? '' : it.end ?? '—' },
                 ],
               }))}
-              emptyView={<Text>No current exhibitions matched.</Text>}
+              emptyView={<Text>No results matched.</Text>}
             />
           </Stack>
         </Box>
