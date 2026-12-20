@@ -8,7 +8,7 @@
 
 ExhibitWeave is an **Atlassian Forge app for Jira and Rovo** that helps museum teams plan exhibition changes. It checks each object's light exposure, identifies when it should come off display, and suggests a replacement that can tell the same part of the story.
 
-![ExhibitWeave gallery entrance with a winged sculpture and a choice of two sample plans](docs/exhibitweave/landing-hero.webp)
+<img width="1440" height="860" alt="landing-hero" src="https://github.com/user-attachments/assets/2659f8ed-a0d7-4601-a4e1-ff6a6833d7d5" />
 
 ## What happens if we extend the exhibition by two weeks?
 
