@@ -31,6 +31,14 @@ export function toSafeError(err: unknown, where: string): SafeError {
   if (err instanceof ForbiddenError) return { error: { code: 'FORBIDDEN', message: 'You do not have access to this.', ref } };
   if (err instanceof NotFoundError) return { error: { code: 'NOT_FOUND', message: 'Not found.', ref } };
   const name = err instanceof Error ? err.name : typeof err;
-  console.error(`[${where}] ref=${ref} ${name}`, err instanceof Error ? err.message : '');
+  // Server-side log only: provider error codes help diagnosis (e.g. Forge SQL code/debug). Truncated.
+  const e = err as { code?: unknown; debug?: unknown; migrationName?: unknown; cause?: { message?: unknown } };
+  const extra = [
+    e?.code ? `code=${String(e.code)}` : '',
+    e?.migrationName ? `migration=${String(e.migrationName)}` : '',
+    e?.cause?.message ? `cause=${String(e.cause.message).slice(0, 200)}` : '',
+    e?.debug ? `debug=${JSON.stringify(e.debug).slice(0, 300)}` : '',
+  ].filter(Boolean).join(' ');
+  console.error(`[${where}] ref=${ref} ${name}`, err instanceof Error ? err.message : '', extra);
   return { error: { code: 'INTERNAL', message: 'Something went wrong. Quote the reference if you contact support.', ref } };
 }

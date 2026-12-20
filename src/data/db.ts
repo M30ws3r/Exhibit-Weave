@@ -61,6 +61,13 @@ const slots = z
     }),
   )
   .max(200);
+// Forge SQL (TiDB) rejects a bound parameter in LIMIT ("Unknown SQL execution error"),
+// so row caps are fixed integer constants written into the SQL text — never user input.
+const MAX_EXHIBITIONS = 100;
+const MAX_OBJECTS = 5000;
+const MAX_SEGMENTS = 50000;
+const MAX_VENUES = 500;
+
 const json = <T>(schema: z.ZodType<T>, raw: unknown): T => schema.parse(typeof raw === 'string' ? JSON.parse(raw) : raw);
 const dateStr = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : String(v).slice(0, 10));
 
@@ -88,8 +95,7 @@ export interface World {
 
 export async function listExhibitions(): Promise<Array<{ key: string; title: string; start: string; end: string }>> {
   const r = await sql
-    .prepare<Row>('SELECT exhibition_key, title, start_date, end_date FROM ew_exhibitions ORDER BY start_date LIMIT ?')
-    .bindParams(100)
+    .prepare<Row>(`SELECT exhibition_key, title, start_date, end_date FROM ew_exhibitions ORDER BY start_date LIMIT ${MAX_EXHIBITIONS}`)
     .execute();
   return r.rows.map((x) => ({ key: String(x.exhibition_key), title: String(x.title), start: dateStr(x.start_date), end: dateStr(x.end_date) }));
 }
@@ -109,12 +115,11 @@ export async function loadWorld(exhibitionKey: string): Promise<World> {
   const objRows = await sql
     .prepare<Row>(
       `SELECT id, title, medium, sensitivity, year_from, year_to, themes, roles, dims, window_days, limit_lxh,
-              min_viewing_lux, status, has_facsimile FROM ew_objects LIMIT ?`,
+              min_viewing_lux, status, has_facsimile FROM ew_objects LIMIT ${MAX_OBJECTS}`,
     )
-    .bindParams(5000)
     .execute();
-  const segRows = await sql.prepare<Row>('SELECT * FROM ew_segments LIMIT ?').bindParams(50000).execute();
-  const venueRows = await sql.prepare<Row>('SELECT * FROM ew_venues LIMIT ?').bindParams(500).execute();
+  const segRows = await sql.prepare<Row>(`SELECT * FROM ew_segments LIMIT ${MAX_SEGMENTS}`).execute();
+  const venueRows = await sql.prepare<Row>(`SELECT * FROM ew_venues LIMIT ${MAX_VENUES}`).execute();
   return {
     exhibition,
     objects: new Map(objRows.rows.map((r) => [String(r.id), toObject(r)])),
