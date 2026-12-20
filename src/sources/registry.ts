@@ -1,11 +1,12 @@
 import { z } from 'zod';
 import { cleanText } from '../security/validate';
-import { searchExhibitions, type Fetcher } from './exhibitions';
+import type { Fetcher } from './exhibitions';
 import { searchGermany } from './de-ddb';
 import { searchParis } from './fr-paris';
 import { searchItaly } from './it-europeana';
 import { searchJapan } from './jp-tomuco';
 import { searchKorea } from './kr-cultureinfo';
+import { searchUnitedStates } from './us-artic';
 
 /**
  * v0.2 source registry. Added as a new module so the v0.1 adapter file (exhibitions.ts) stays intact;
@@ -32,6 +33,8 @@ export interface ExternalItem {
   dated?: string;
   medium?: string;
   url?: string;
+  /** For exhibition schedules: relative to the venue's today. */
+  status?: 'current' | 'upcoming' | 'past';
   untrusted: true;
 }
 
@@ -56,12 +59,46 @@ export const COUNTRY_TZ: Record<CountryV2, string> = {
   CN: 'Asia/Shanghai',
 };
 
+const MAX_SHOWN = 15;
+
+/** Current first, then upcoming (soonest first), then past (most recent first). */
+export function rankBySchedule(r: SourceResultV2, today: string): SourceResultV2 {
+  if (r.kind !== 'exhibitions' || !r.available) return r;
+  const withStatus = r.items.map((it) => {
+    const started = !it.start || it.start <= today;
+    const notEnded = !it.end || it.end >= today;
+    // Without an end date an old start date means we cannot tell it is still on: treat as past.
+    const status: ExternalItem['status'] =
+      it.start && it.start > today ? 'upcoming' : started && notEnded && (it.end || (it.start && it.start >= addYears(today, -1))) ? 'current' : 'past';
+    return { ...it, status };
+  });
+  const order = { current: 0, upcoming: 1, past: 2 } as const;
+  withStatus.sort((a, b) => {
+    const d = order[a.status!] - order[b.status!];
+    if (d !== 0) return d;
+    if (a.status === 'upcoming') return (a.start ?? '').localeCompare(b.start ?? '');
+    return (b.end ?? b.start ?? '').localeCompare(a.end ?? a.start ?? '');
+  });
+  const live = withStatus.filter((x) => x.status !== 'past').length;
+  const note =
+    live === 0 && withStatus.length > 0
+      ? 'No current or upcoming exhibitions matched — showing the most recent past exhibitions for reference.'
+      : r.note;
+  return { ...r, note, items: withStatus.slice(0, MAX_SHOWN) };
+}
+
+function addYears(iso: string, years: number): string {
+  return `${Number(iso.slice(0, 4)) + years}${iso.slice(4)}`;
+}
+
 export async function searchSources(country: CountryV2, query: string, fetcher: Fetcher, today: string): Promise<SourceResultV2> {
+  return rankBySchedule(await searchRaw(country, query, fetcher, today), today);
+}
+
+async function searchRaw(country: CountryV2, query: string, fetcher: Fetcher, today: string): Promise<SourceResultV2> {
   switch (country) {
-    case 'US': {
-      const r = await searchExhibitions('US', query, fetcher, today);
-      return { ...r, country: 'US', kind: 'exhibitions' };
-    }
+    case 'US':
+      return searchUnitedStates(fetcher, query);
     case 'FR':
       return searchParis(fetcher, query, today);
     case 'KR':

@@ -44,7 +44,7 @@ interface SafeErr { error: { message: string; ref: string } }
 interface WorldResult {
   available: boolean; source: string; note?: string; kind: 'exhibitions' | 'collections';
   attribution?: { text: string; href: string };
-  items: { title: string; venue: string; start?: string; end?: string; dated?: string }[];
+  items: { title: string; venue: string; start?: string; end?: string; dated?: string; status?: 'current' | 'upcoming' | 'past' }[];
 }
 
 /** Typed wrapper: resolvers return either the payload or a SafeErr. */
@@ -291,7 +291,7 @@ function World() {
             <SourceAttribution attribution={res.attribution} />
             <DynamicTable
               head={{
-                cells: (res.kind === 'collections' ? ['Work', 'Held by', 'Date', ''] : ['Exhibition', 'Venue', 'From', 'To']).map((c, i) => ({ key: String(i), content: c })),
+                cells: (res.kind === 'collections' ? ['Work', 'Held by', 'Date', '', ''] : ['Exhibition', 'Venue', 'From', 'To', 'Status']).map((c, i) => ({ key: String(i), content: c })),
               }}
               rows={res.items.map((it, i) => ({
                 key: String(i),
@@ -300,6 +300,14 @@ function World() {
                   { key: 'v', content: it.venue },
                   { key: 's', content: (res.kind === 'collections' ? it.dated : it.start) ?? '—' },
                   { key: 'e', content: res.kind === 'collections' ? '' : it.end ?? '—' },
+                  {
+                    key: 'st',
+                    content:
+                      it.status === 'current' ? <Lozenge appearance="success">Now on</Lozenge>
+                      : it.status === 'upcoming' ? <Lozenge appearance="inprogress">Upcoming</Lozenge>
+                      : it.status === 'past' ? <Lozenge>Past</Lozenge>
+                      : '',
+                  },
                 ],
               }))}
               emptyView={<Text>No results matched.</Text>}

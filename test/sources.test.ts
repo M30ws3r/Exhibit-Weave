@@ -132,3 +132,15 @@ test('DE: DDB v2 museum search, Solr syntax stripped, attribution attached, item
   const empty = await searchGermany(fake([{ body }]), '');
   assert.equal(empty.items.length, 0);
 });
+
+test('registry: exhibition schedules ranked current → upcoming → past, with a note when nothing is live', async () => {
+  const { rankBySchedule } = await import('../src/sources/registry');
+  const base = { country: 'US' as const, kind: 'exhibitions' as const, available: true, source: 's' };
+  const mk = (title: string, start?: string, end?: string) => ({ source: 's', title, venue: 'v', start, end, untrusted: true as const });
+  const r = rankBySchedule({ ...base, items: [mk('old', '1952-02-07', '1952-03-16'), mk('soon', '2027-03-01', '2027-06-01'), mk('now', '2026-10-01', '2027-01-31'), mk('undated-old', '1888-01-01')] }, '2026-12-21');
+  assert.deepEqual(r.items.map((x) => `${x.title}:${x.status}`), ['now:current', 'soon:upcoming', 'old:past', 'undated-old:past']);
+  assert.equal(r.note, undefined);
+  const past = rankBySchedule({ ...base, items: [mk('a', '1930-07-24', '1930-10-12'), mk('b', '2011-01-22', '2011-04-17')] }, '2026-12-21');
+  assert.equal(past.items[0]!.title, 'b');
+  assert.match(past.note!, /No current or upcoming/);
+});
