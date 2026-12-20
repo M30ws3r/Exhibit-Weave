@@ -226,6 +226,8 @@ permissions:
     - storage:app
     - read:chat:rovo
   external:
+    images:
+      - address: www.deutsche-digitale-bibliothek.de
     fetch:
       backend:
         - address: api.artic.edu
