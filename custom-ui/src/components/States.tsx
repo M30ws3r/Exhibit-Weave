@@ -1,0 +1,36 @@
+import React from 'react';
+import { ApiError } from '../api';
+
+export function Skeleton({ h = 16, w = '100%' }: { h?: number; w?: number | string }) {
+  return <div className="ew-skel" style={{ height: h, width: w }} aria-hidden="true" />;
+}
+
+export function SkeletonCards({ n = 4 }: { n?: number }) {
+  return (
+    <div className="ew-cards" aria-busy="true" aria-label="Loading">
+      {Array.from({ length: n }, (_, i) => (
+        <div key={i} className="ew-exc"><div className="ew-exc__poster ew-skel" /><div className="ew-exc__body"><Skeleton h={18} /><Skeleton h={12} w="60%" /></div></div>
+      ))}
+    </div>
+  );
+}
+
+export function GalleryEmptyState({ title, children }: { title: string; children?: React.ReactNode }) {
+  return (
+    <div className="ew-empty" role="status">
+      <h3>{title}</h3>
+      {children}
+    </div>
+  );
+}
+
+export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
+  const ref = error instanceof ApiError ? error.ref : undefined;
+  const msg = error instanceof ApiError ? error.message : 'Something went wrong while contacting ExhibitWeave.';
+  return (
+    <div className="ew-notice" data-t="error" role="alert" style={{ display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+      <span>{msg}{ref && <span className="mono muted"> · ref {ref}</span>}</span>
+      {onRetry && <button className="ew-btn ew-btn--ghost" onClick={onRetry}>Try again</button>}
+    </div>
+  );
+}

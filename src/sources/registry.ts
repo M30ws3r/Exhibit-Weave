@@ -34,7 +34,7 @@ export interface ExternalItem {
   medium?: string;
   url?: string;
   /** For exhibition schedules: relative to the venue's today. */
-  status?: 'current' | 'upcoming' | 'past';
+  status?: 'current' | 'upcoming' | 'past' | 'unknown';
   untrusted: true;
 }
 
@@ -68,18 +68,19 @@ export function rankBySchedule(r: SourceResultV2, today: string): SourceResultV2
     const started = !it.start || it.start <= today;
     const notEnded = !it.end || it.end >= today;
     // Without an end date an old start date means we cannot tell it is still on: treat as past.
-    const status: ExternalItem['status'] =
-      it.start && it.start > today ? 'upcoming' : started && notEnded && (it.end || (it.start && it.start >= addYears(today, -1))) ? 'current' : 'past';
+    const status: ExternalItem['status'] = !it.start && !it.end
+      ? 'unknown'
+      : it.start && it.start > today ? 'upcoming' : started && notEnded && (it.end || (it.start && it.start >= addYears(today, -1))) ? 'current' : 'past';
     return { ...it, status };
   });
-  const order = { current: 0, upcoming: 1, past: 2 } as const;
+  const order = { current: 0, upcoming: 1, past: 2, unknown: 3 } as const;
   withStatus.sort((a, b) => {
     const d = order[a.status!] - order[b.status!];
     if (d !== 0) return d;
     if (a.status === 'upcoming') return (a.start ?? '').localeCompare(b.start ?? '');
     return (b.end ?? b.start ?? '').localeCompare(a.end ?? a.start ?? '');
   });
-  const live = withStatus.filter((x) => x.status !== 'past').length;
+  const live = withStatus.filter((x) => x.status === 'current' || x.status === 'upcoming').length;
   const note =
     live === 0 && withStatus.length > 0
       ? 'No current or upcoming exhibitions matched — showing the most recent past exhibitions for reference.'

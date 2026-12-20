@@ -1,0 +1,62 @@
+/* ExhibitWeave design tokens — "Light & Memory". Fonts are bundled locally (OFL licensed via @fontsource). */
+:root {
+  /* Primary */
+  --ew-midnight: #101d2b;
+  --ew-prussian: #193b57;
+  --ew-petrol: #174f52;
+  --ew-ultramarine: #3155a4;
+  --ew-copper: #438d88;
+  /* Accent (decoration only — never used for risk states) */
+  --ew-sienna: #c45d36;
+  --ew-sienna-text: #a4482a; /* sienna darkened for AA text on ivory/paper */
+  --ew-vermilion: #e76f45;
+  --ew-amber: #f3a34f;
+  --ew-gold: #c6a66b;
+  --ew-champagne: #e8d7ae;
+  /* Surfaces */
+  --ew-ivory: #f7f3eb;
+  --ew-paper: #eee8dc;
+  --ew-white: #fcfaf6;
+  --ew-ink: #252b30;
+  --ew-ink-2: #4a5359;
+  --ew-ink-3: #5c6368;
+  --ew-rule: #2a2f3426;
+  --ew-rule-strong: #2a2f3459;
+  /* Semantic (risk states only) */
+  --ew-safe: #28745c;
+  --ew-caution: #8c5a12;
+  --ew-critical: #a8352b;
+  --ew-info: #365f91;
+  --ew-safe-bg: #e3efe8;
+  --ew-caution-bg: #f5ead6;
+  --ew-critical-bg: #f6e1dd;
+
+  --ew-serif: 'Cormorant Garamond', 'Bodoni Moda', Georgia, 'Times New Roman', serif;
+  --ew-sans: 'IBM Plex Sans', 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ew-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Type scale (1.25 minor third, editorial display steps) */
+  --ew-t-cap: 11px;
+  --ew-t-sm: 13px;
+  --ew-t-base: 15px;
+  --ew-t-md: 18px;
+  --ew-t-lg: 24px;
+  --ew-t-xl: 34px;
+  --ew-t-2xl: 48px;
+  --ew-t-display: clamp(56px, 9vw, 132px);
+
+  --ew-space-1: 4px;
+  --ew-space-2: 8px;
+  --ew-space-3: 12px;
+  --ew-space-4: 16px;
+  --ew-space-5: 24px;
+  --ew-space-6: 32px;
+  --ew-space-7: 48px;
+  --ew-space-8: 72px;
+
+  --ew-radius: 2px;
+  --ew-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ew-fast: 160ms;
+  --ew-mid: 260ms;
+  --ew-slow: 340ms;
+}

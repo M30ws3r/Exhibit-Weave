@@ -171,10 +171,12 @@ modules:
   jira:globalPage:
     - key: exhibitweave-page
       title: ExhibitWeave
-      resource: main
+      # v0.4: Custom UI ("Light & Memory" redesign). Previous UI Kit page: resource main + render: native.
+      resource: ui
       resolver:
         function: resolver-fn
-      render: native
+      layout: blank
+      icon: resource:ui;exhibitweave-icon.svg
 
   webtrigger:
     - key: exhibitweave-public-api
@@ -212,8 +214,12 @@ modules:
       handler: index.lifecycle
 
 resources:
-  - key: main
-    path: src/frontend/index.tsx
+  # Build first: npm --prefix custom-ui install && npm --prefix custom-ui run build
+  - key: ui
+    path: custom-ui/build
+  # Legacy UI Kit page kept in src/frontend/ for rollback:
+  # - key: main
+  #   path: src/frontend/index.tsx
 
 permissions:
   scopes:

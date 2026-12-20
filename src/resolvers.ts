@@ -6,6 +6,9 @@ import { createTasks, isJiraAdmin } from './jira';
 import { forgeFetcher } from './actions';
 import { COUNTRY_TZ, searchInputV2, searchSources } from './sources/registry';
 import { ensureReady, scenario, substitutes } from './service';
+import { objectCatalog } from './catalog';
+import { exhibitionKey as exhibitionKeySchema } from './security/validate';
+import { z } from 'zod';
 import { issueApiKey } from './security/apikeys';
 import { ForbiddenError, toSafeError } from './security/errors';
 import { accountId as accountIdSchema, createTasksInput, forecastInput, objectDetailInput, parse, substituteInput } from './security/validate';
@@ -53,6 +56,12 @@ define('createTasks', async (req) => {
 define('searchWorld', async (req) => {
   const input = parse(searchInputV2, req.payload);
   return searchSources(input.country, input.query, forgeFetcher, todayIn(COUNTRY_TZ[input.country]));
+});
+
+/** Non-sensitive object metadata for captions and comparisons (v0.4 Custom UI). */
+define('objectCatalog', async (req) => {
+  const { exhibitionKey } = parse(z.object({ exhibitionKey: exhibitionKeySchema }), req.payload);
+  return objectCatalog(exhibitionKey);
 });
 
 /** Sensitive fields: only Jira admins or the object's assigned conservator; every read is audited. */

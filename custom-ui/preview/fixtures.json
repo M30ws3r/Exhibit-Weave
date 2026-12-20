@@ -1,0 +1,1069 @@
+{
+ "scenarios": {
+  "0": {
+   "exhibitionKey": "PORTS-1780-1930",
+   "title": "Ports & Ledgers: Trade Cities 1780–1930",
+   "asOf": "2027-01-11",
+   "originalEnd": "2027-02-12",
+   "scenarioEnd": "2027-02-12",
+   "counts": {
+    "ok": 3,
+    "atRisk": 0,
+    "breach": 0
+   },
+   "slots": [
+    {
+     "forecast": {
+      "slotId": "S1",
+      "objectId": "OBJ-MS-1789",
+      "title": "Merchant guild ledger (1789)",
+      "remainingLuxHours": 7875,
+      "plannedLuxHours": 6300,
+      "peakUtilisation": 0.9,
+      "verdict": "OK",
+      "maxLuxForFullRun": 30
+     },
+     "mitigation": {
+      "type": "none"
+     },
+     "candidates": [],
+     "tasks": []
+    },
+    {
+     "forecast": {
+      "slotId": "S2",
+      "objectId": "OBJ-WC-1871",
+      "title": "Harbour at Dusk, watercolour (1871)",
+      "remainingLuxHours": 12025,
+      "plannedLuxHours": 10500,
+      "peakUtilisation": 0.898,
+      "verdict": "OK",
+      "maxLuxForFullRun": 50
+     },
+     "mitigation": {
+      "type": "none"
+     },
+     "candidates": [],
+     "tasks": []
+    },
+    {
+     "forecast": {
+      "slotId": "S3",
+      "objectId": "OBJ-TX-1925",
+      "title": "Machine-woven silk panel (1925)",
+      "remainingLuxHours": 20250,
+      "plannedLuxHours": 11550,
+      "peakUtilisation": 0.71,
+      "verdict": "OK",
+      "maxLuxForFullRun": 82
+     },
+     "mitigation": {
+      "type": "none"
+     },
+     "candidates": [],
+     "tasks": []
+    }
+   ],
+   "unresolved": []
+  },
+  "7": {
+   "exhibitionKey": "PORTS-1780-1930",
+   "title": "Ports & Ledgers: Trade Cities 1780–1930",
+   "asOf": "2027-01-11",
+   "originalEnd": "2027-02-12",
+   "scenarioEnd": "2027-02-19",
+   "counts": {
+    "ok": 1,
+    "atRisk": 0,
+    "breach": 2
+   },
+   "slots": [
+    {
+     "forecast": {
+      "slotId": "S1",
+      "objectId": "OBJ-MS-1789",
+      "title": "Merchant guild ledger (1789)",
+      "remainingLuxHours": 7875,
+      "plannedLuxHours": 7650,
+      "peakUtilisation": 1.013,
+      "verdict": "BREACH",
+      "breachDate": "2027-05-04",
+      "lastSafeDay": "2027-02-12",
+      "maxLuxForFullRun": 24
+     },
+     "mitigation": {
+      "type": "split",
+      "lastSafeDay": "2027-02-12",
+      "substituteFrom": "2027-02-13",
+      "reason": "Object can stay until 2027-02-12; a substitute covers the rest of the run."
+     },
+     "candidates": [
+      {
+       "objectId": "OBJ-MS-1792",
+       "title": "Ship manifest, bound (1792)",
+       "score": 68,
+       "reasons": [
+        "Shares themes: trade, record keeping",
+        "Period 1790–1794 (original 1785–1795)",
+        "Can play the \"evidence\" role in the story",
+        "Same material family (paper-text)",
+        "Uses 9% of its own budget at 30 lx"
+       ],
+       "headroom": 0.91
+      }
+     ],
+     "tasks": [
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1789",
+       "kind": "approval",
+       "summary": "Approve rotation of \"Merchant guild ledger (1789)\" → \"Ship manifest, bound (1792)\" on 2027-02-13",
+       "dueDate": "2027-02-06",
+       "needsApproval": true
+      },
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1789",
+       "kind": "deinstall",
+       "summary": "Deinstall \"Merchant guild ledger (1789)\" from slot S1",
+       "dueDate": "2027-02-12",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1789",
+       "kind": "condition-check",
+       "summary": "Condition report for \"Merchant guild ledger (1789)\" after display",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1792",
+       "kind": "install",
+       "summary": "Install \"Ship manifest, bound (1792)\" in slot S1",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      }
+     ],
+     "substitute": {
+      "objectId": "OBJ-MS-1792",
+      "title": "Ship manifest, bound (1792)",
+      "score": 68,
+      "reasons": [
+       "Shares themes: trade, record keeping",
+       "Period 1790–1794 (original 1785–1795)",
+       "Can play the \"evidence\" role in the story",
+       "Same material family (paper-text)",
+       "Uses 9% of its own budget at 30 lx"
+      ],
+      "headroom": 0.91
+     }
+    },
+    {
+     "forecast": {
+      "slotId": "S2",
+      "objectId": "OBJ-WC-1871",
+      "title": "Harbour at Dusk, watercolour (1871)",
+      "remainingLuxHours": 12025,
+      "plannedLuxHours": 12750,
+      "peakUtilisation": 1.048,
+      "verdict": "BREACH",
+      "breachDate": "2027-02-18",
+      "lastSafeDay": "2027-02-12",
+      "maxLuxForFullRun": 41
+     },
+     "mitigation": {
+      "type": "split",
+      "lastSafeDay": "2027-02-12",
+      "substituteFrom": "2027-02-13",
+      "reason": "Object can stay until 2027-02-12; a substitute covers the rest of the run."
+     },
+     "candidates": [
+      {
+       "objectId": "OBJ-WC-1868",
+       "title": "Customs House Pier, watercolour (1868)",
+       "score": 74,
+       "reasons": [
+        "Shares themes: port cities, trade",
+        "Period 1866–1870 (original 1871–1871)",
+        "Can play the \"anchor\" role in the story",
+        "Same material family (works-on-paper)",
+        "Uses 15% of its own budget at 50 lx"
+       ],
+       "headroom": 0.85
+      },
+      {
+       "objectId": "OBJ-MS-1792",
+       "title": "Ship manifest, bound (1792)",
+       "score": 33,
+       "reasons": [
+        "Shares themes: trade, port cities",
+        "Period 1790–1794 (original 1871–1871)",
+        "Uses 15% of its own budget at 50 lx"
+       ],
+       "headroom": 0.85
+      }
+     ],
+     "tasks": [
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1871",
+       "kind": "approval",
+       "summary": "Approve rotation of \"Harbour at Dusk, watercolour (1871)\" → \"Customs House Pier, watercolour (1868)\" on 2027-02-13",
+       "dueDate": "2027-02-06",
+       "needsApproval": true
+      },
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1871",
+       "kind": "deinstall",
+       "summary": "Deinstall \"Harbour at Dusk, watercolour (1871)\" from slot S2",
+       "dueDate": "2027-02-12",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1871",
+       "kind": "condition-check",
+       "summary": "Condition report for \"Harbour at Dusk, watercolour (1871)\" after display",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1868",
+       "kind": "install",
+       "summary": "Install \"Customs House Pier, watercolour (1868)\" in slot S2",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      }
+     ],
+     "substitute": {
+      "objectId": "OBJ-WC-1868",
+      "title": "Customs House Pier, watercolour (1868)",
+      "score": 74,
+      "reasons": [
+       "Shares themes: port cities, trade",
+       "Period 1866–1870 (original 1871–1871)",
+       "Can play the \"anchor\" role in the story",
+       "Same material family (works-on-paper)",
+       "Uses 15% of its own budget at 50 lx"
+      ],
+      "headroom": 0.85
+     }
+    },
+    {
+     "forecast": {
+      "slotId": "S3",
+      "objectId": "OBJ-TX-1925",
+      "title": "Machine-woven silk panel (1925)",
+      "remainingLuxHours": 20250,
+      "plannedLuxHours": 14025,
+      "peakUtilisation": 0.793,
+      "verdict": "OK",
+      "maxLuxForFullRun": 67
+     },
+     "mitigation": {
+      "type": "none"
+     },
+     "candidates": [],
+     "tasks": []
+    }
+   ],
+   "unresolved": []
+  },
+  "14": {
+   "exhibitionKey": "PORTS-1780-1930",
+   "title": "Ports & Ledgers: Trade Cities 1780–1930",
+   "asOf": "2027-01-11",
+   "originalEnd": "2027-02-12",
+   "scenarioEnd": "2027-02-26",
+   "counts": {
+    "ok": 1,
+    "atRisk": 0,
+    "breach": 2
+   },
+   "slots": [
+    {
+     "forecast": {
+      "slotId": "S1",
+      "objectId": "OBJ-MS-1789",
+      "title": "Merchant guild ledger (1789)",
+      "remainingLuxHours": 7875,
+      "plannedLuxHours": 9000,
+      "peakUtilisation": 1.125,
+      "verdict": "BREACH",
+      "breachDate": "2027-02-21",
+      "lastSafeDay": "2027-02-12",
+      "maxLuxForFullRun": 21
+     },
+     "mitigation": {
+      "type": "split",
+      "lastSafeDay": "2027-02-12",
+      "substituteFrom": "2027-02-13",
+      "reason": "Object can stay until 2027-02-12; a substitute covers the rest of the run."
+     },
+     "candidates": [
+      {
+       "objectId": "OBJ-MS-1792",
+       "title": "Ship manifest, bound (1792)",
+       "score": 66,
+       "reasons": [
+        "Shares themes: trade, record keeping",
+        "Period 1790–1794 (original 1785–1795)",
+        "Can play the \"evidence\" role in the story",
+        "Same material family (paper-text)",
+        "Uses 18% of its own budget at 30 lx"
+       ],
+       "headroom": 0.82
+      }
+     ],
+     "tasks": [
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1789",
+       "kind": "approval",
+       "summary": "Approve rotation of \"Merchant guild ledger (1789)\" → \"Ship manifest, bound (1792)\" on 2027-02-13",
+       "dueDate": "2027-02-06",
+       "needsApproval": true
+      },
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1789",
+       "kind": "deinstall",
+       "summary": "Deinstall \"Merchant guild ledger (1789)\" from slot S1",
+       "dueDate": "2027-02-12",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1789",
+       "kind": "condition-check",
+       "summary": "Condition report for \"Merchant guild ledger (1789)\" after display",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1792",
+       "kind": "install",
+       "summary": "Install \"Ship manifest, bound (1792)\" in slot S1",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      }
+     ],
+     "substitute": {
+      "objectId": "OBJ-MS-1792",
+      "title": "Ship manifest, bound (1792)",
+      "score": 66,
+      "reasons": [
+       "Shares themes: trade, record keeping",
+       "Period 1790–1794 (original 1785–1795)",
+       "Can play the \"evidence\" role in the story",
+       "Same material family (paper-text)",
+       "Uses 18% of its own budget at 30 lx"
+      ],
+      "headroom": 0.82
+     }
+    },
+    {
+     "forecast": {
+      "slotId": "S2",
+      "objectId": "OBJ-WC-1871",
+      "title": "Harbour at Dusk, watercolour (1871)",
+      "remainingLuxHours": 12025,
+      "plannedLuxHours": 15000,
+      "peakUtilisation": 1.198,
+      "verdict": "BREACH",
+      "breachDate": "2027-02-18",
+      "lastSafeDay": "2027-02-12",
+      "maxLuxForFullRun": 35
+     },
+     "mitigation": {
+      "type": "split",
+      "lastSafeDay": "2027-02-12",
+      "substituteFrom": "2027-02-13",
+      "reason": "Object can stay until 2027-02-12; a substitute covers the rest of the run."
+     },
+     "candidates": [
+      {
+       "objectId": "OBJ-WC-1868",
+       "title": "Customs House Pier, watercolour (1868)",
+       "score": 72,
+       "reasons": [
+        "Shares themes: port cities, trade",
+        "Period 1866–1870 (original 1871–1871)",
+        "Can play the \"anchor\" role in the story",
+        "Same material family (works-on-paper)",
+        "Uses 30% of its own budget at 50 lx"
+       ],
+       "headroom": 0.7
+      },
+      {
+       "objectId": "OBJ-MS-1792",
+       "title": "Ship manifest, bound (1792)",
+       "score": 31,
+       "reasons": [
+        "Shares themes: trade, port cities",
+        "Period 1790–1794 (original 1871–1871)",
+        "Uses 30% of its own budget at 50 lx"
+       ],
+       "headroom": 0.7
+      }
+     ],
+     "tasks": [
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1871",
+       "kind": "approval",
+       "summary": "Approve rotation of \"Harbour at Dusk, watercolour (1871)\" → \"Customs House Pier, watercolour (1868)\" on 2027-02-13",
+       "dueDate": "2027-02-06",
+       "needsApproval": true
+      },
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1871",
+       "kind": "deinstall",
+       "summary": "Deinstall \"Harbour at Dusk, watercolour (1871)\" from slot S2",
+       "dueDate": "2027-02-12",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1871",
+       "kind": "condition-check",
+       "summary": "Condition report for \"Harbour at Dusk, watercolour (1871)\" after display",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1868",
+       "kind": "install",
+       "summary": "Install \"Customs House Pier, watercolour (1868)\" in slot S2",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      }
+     ],
+     "substitute": {
+      "objectId": "OBJ-WC-1868",
+      "title": "Customs House Pier, watercolour (1868)",
+      "score": 72,
+      "reasons": [
+       "Shares themes: port cities, trade",
+       "Period 1866–1870 (original 1871–1871)",
+       "Can play the \"anchor\" role in the story",
+       "Same material family (works-on-paper)",
+       "Uses 30% of its own budget at 50 lx"
+      ],
+      "headroom": 0.7
+     }
+    },
+    {
+     "forecast": {
+      "slotId": "S3",
+      "objectId": "OBJ-TX-1925",
+      "title": "Machine-woven silk panel (1925)",
+      "remainingLuxHours": 20250,
+      "plannedLuxHours": 16500,
+      "peakUtilisation": 0.875,
+      "verdict": "OK",
+      "maxLuxForFullRun": 57
+     },
+     "mitigation": {
+      "type": "none"
+     },
+     "candidates": [],
+     "tasks": []
+    }
+   ],
+   "unresolved": []
+  },
+  "28": {
+   "exhibitionKey": "PORTS-1780-1930",
+   "title": "Ports & Ledgers: Trade Cities 1780–1930",
+   "asOf": "2027-01-11",
+   "originalEnd": "2027-02-12",
+   "scenarioEnd": "2027-03-12",
+   "counts": {
+    "ok": 0,
+    "atRisk": 0,
+    "breach": 3
+   },
+   "slots": [
+    {
+     "forecast": {
+      "slotId": "S1",
+      "objectId": "OBJ-MS-1789",
+      "title": "Merchant guild ledger (1789)",
+      "remainingLuxHours": 7875,
+      "plannedLuxHours": 11700,
+      "peakUtilisation": 1.35,
+      "verdict": "BREACH",
+      "breachDate": "2027-02-21",
+      "lastSafeDay": "2027-02-12",
+      "maxLuxForFullRun": 16
+     },
+     "mitigation": {
+      "type": "split",
+      "lastSafeDay": "2027-02-12",
+      "substituteFrom": "2027-02-13",
+      "reason": "Object can stay until 2027-02-12; a substitute covers the rest of the run."
+     },
+     "candidates": [
+      {
+       "objectId": "OBJ-MS-1792",
+       "title": "Ship manifest, bound (1792)",
+       "score": 64,
+       "reasons": [
+        "Shares themes: trade, record keeping",
+        "Period 1790–1794 (original 1785–1795)",
+        "Can play the \"evidence\" role in the story",
+        "Same material family (paper-text)",
+        "Uses 36% of its own budget at 30 lx"
+       ],
+       "headroom": 0.64
+      }
+     ],
+     "tasks": [
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1789",
+       "kind": "approval",
+       "summary": "Approve rotation of \"Merchant guild ledger (1789)\" → \"Ship manifest, bound (1792)\" on 2027-02-13",
+       "dueDate": "2027-02-06",
+       "needsApproval": true
+      },
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1789",
+       "kind": "deinstall",
+       "summary": "Deinstall \"Merchant guild ledger (1789)\" from slot S1",
+       "dueDate": "2027-02-12",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1789",
+       "kind": "condition-check",
+       "summary": "Condition report for \"Merchant guild ledger (1789)\" after display",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S1",
+       "objectId": "OBJ-MS-1792",
+       "kind": "install",
+       "summary": "Install \"Ship manifest, bound (1792)\" in slot S1",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      }
+     ],
+     "substitute": {
+      "objectId": "OBJ-MS-1792",
+      "title": "Ship manifest, bound (1792)",
+      "score": 64,
+      "reasons": [
+       "Shares themes: trade, record keeping",
+       "Period 1790–1794 (original 1785–1795)",
+       "Can play the \"evidence\" role in the story",
+       "Same material family (paper-text)",
+       "Uses 36% of its own budget at 30 lx"
+      ],
+      "headroom": 0.64
+     }
+    },
+    {
+     "forecast": {
+      "slotId": "S2",
+      "objectId": "OBJ-WC-1871",
+      "title": "Harbour at Dusk, watercolour (1871)",
+      "remainingLuxHours": 12025,
+      "plannedLuxHours": 19500,
+      "peakUtilisation": 1.3,
+      "verdict": "BREACH",
+      "breachDate": "2027-02-18",
+      "lastSafeDay": "2027-02-12",
+      "maxLuxForFullRun": 33
+     },
+     "mitigation": {
+      "type": "split",
+      "lastSafeDay": "2027-02-12",
+      "substituteFrom": "2027-02-13",
+      "reason": "Object can stay until 2027-02-12; a substitute covers the rest of the run."
+     },
+     "candidates": [
+      {
+       "objectId": "OBJ-WC-1868",
+       "title": "Customs House Pier, watercolour (1868)",
+       "score": 67,
+       "reasons": [
+        "Shares themes: port cities, trade",
+        "Period 1866–1870 (original 1871–1871)",
+        "Can play the \"anchor\" role in the story",
+        "Same material family (works-on-paper)",
+        "Uses 60% of its own budget at 50 lx"
+       ],
+       "headroom": 0.4
+      },
+      {
+       "objectId": "OBJ-MS-1792",
+       "title": "Ship manifest, bound (1792)",
+       "score": 26,
+       "reasons": [
+        "Shares themes: trade, port cities",
+        "Period 1790–1794 (original 1871–1871)",
+        "Uses 60% of its own budget at 50 lx"
+       ],
+       "headroom": 0.4
+      }
+     ],
+     "tasks": [
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1871",
+       "kind": "approval",
+       "summary": "Approve rotation of \"Harbour at Dusk, watercolour (1871)\" → \"Customs House Pier, watercolour (1868)\" on 2027-02-13",
+       "dueDate": "2027-02-06",
+       "needsApproval": true
+      },
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1871",
+       "kind": "deinstall",
+       "summary": "Deinstall \"Harbour at Dusk, watercolour (1871)\" from slot S2",
+       "dueDate": "2027-02-12",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1871",
+       "kind": "condition-check",
+       "summary": "Condition report for \"Harbour at Dusk, watercolour (1871)\" after display",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S2",
+       "objectId": "OBJ-WC-1868",
+       "kind": "install",
+       "summary": "Install \"Customs House Pier, watercolour (1868)\" in slot S2",
+       "dueDate": "2027-02-13",
+       "needsApproval": false
+      }
+     ],
+     "substitute": {
+      "objectId": "OBJ-WC-1868",
+      "title": "Customs House Pier, watercolour (1868)",
+      "score": 67,
+      "reasons": [
+       "Shares themes: port cities, trade",
+       "Period 1866–1870 (original 1871–1871)",
+       "Can play the \"anchor\" role in the story",
+       "Same material family (works-on-paper)",
+       "Uses 60% of its own budget at 50 lx"
+      ],
+      "headroom": 0.4
+     }
+    },
+    {
+     "forecast": {
+      "slotId": "S3",
+      "objectId": "OBJ-TX-1925",
+      "title": "Machine-woven silk panel (1925)",
+      "remainingLuxHours": 20250,
+      "plannedLuxHours": 21450,
+      "peakUtilisation": 1.04,
+      "verdict": "BREACH",
+      "breachDate": "2027-03-10",
+      "lastSafeDay": "2027-02-27",
+      "maxLuxForFullRun": 44
+     },
+     "mitigation": {
+      "type": "split",
+      "lastSafeDay": "2027-02-27",
+      "substituteFrom": "2027-02-28",
+      "reason": "Object can stay until 2027-02-27; a substitute covers the rest of the run."
+     },
+     "candidates": [
+      {
+       "objectId": "OBJ-TX-1930",
+       "title": "Printed cotton sample book (1930)",
+       "score": 67,
+       "reasons": [
+        "Shares themes: industry, everyday life",
+        "Period 1928–1932 (original 1920–1930)",
+        "Can play the \"context\" role in the story",
+        "Same material family (textile)",
+        "Uses 30% of its own budget at 55 lx"
+       ],
+       "headroom": 0.7
+      },
+      {
+       "objectId": "OBJ-PR-1880",
+       "title": "Steamship timetable print (1880)",
+       "score": 42,
+       "reasons": [
+        "Shares themes: trade",
+        "Period 1878–1882 (original 1920–1930)",
+        "Can play the \"context\" role in the story",
+        "Uses 3% of its own budget at 55 lx"
+       ],
+       "headroom": 0.97
+      },
+      {
+       "objectId": "OBJ-WC-1868",
+       "title": "Customs House Pier, watercolour (1868)",
+       "score": 35,
+       "reasons": [
+        "Shares themes: trade",
+        "Period 1866–1870 (original 1920–1930)",
+        "Can play the \"context\" role in the story",
+        "Uses 30% of its own budget at 55 lx"
+       ],
+       "headroom": 0.7
+      }
+     ],
+     "tasks": [
+      {
+       "slotId": "S3",
+       "objectId": "OBJ-TX-1925",
+       "kind": "approval",
+       "summary": "Approve rotation of \"Machine-woven silk panel (1925)\" → \"Printed cotton sample book (1930)\" on 2027-02-28",
+       "dueDate": "2027-02-21",
+       "needsApproval": true
+      },
+      {
+       "slotId": "S3",
+       "objectId": "OBJ-TX-1925",
+       "kind": "deinstall",
+       "summary": "Deinstall \"Machine-woven silk panel (1925)\" from slot S3",
+       "dueDate": "2027-02-27",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S3",
+       "objectId": "OBJ-TX-1925",
+       "kind": "condition-check",
+       "summary": "Condition report for \"Machine-woven silk panel (1925)\" after display",
+       "dueDate": "2027-02-28",
+       "needsApproval": false
+      },
+      {
+       "slotId": "S3",
+       "objectId": "OBJ-TX-1930",
+       "kind": "install",
+       "summary": "Install \"Printed cotton sample book (1930)\" in slot S3",
+       "dueDate": "2027-02-28",
+       "needsApproval": false
+      }
+     ],
+     "substitute": {
+      "objectId": "OBJ-TX-1930",
+      "title": "Printed cotton sample book (1930)",
+      "score": 67,
+      "reasons": [
+       "Shares themes: industry, everyday life",
+       "Period 1928–1932 (original 1920–1930)",
+       "Can play the \"context\" role in the story",
+       "Same material family (textile)",
+       "Uses 30% of its own budget at 55 lx"
+      ],
+      "headroom": 0.7
+     }
+    }
+   ],
+   "unresolved": []
+  }
+ },
+ "catalog": {
+  "exhibition": {
+   "key": "PORTS-1780-1930",
+   "title": "Ports & Ledgers: Trade Cities 1780–1930",
+   "start": "2027-01-12",
+   "end": "2027-02-12",
+   "ordering": "chronological"
+  },
+  "venue": {
+   "name": "Hanbit Museum of Material Culture (Seoul, fictional)",
+   "country": "KR",
+   "timeZone": "Asia/Seoul"
+  },
+  "objects": [
+   {
+    "id": "OBJ-WC-1871",
+    "title": "Harbour at Dusk, watercolour (1871)",
+    "medium": "watercolor",
+    "sensitivity": "high",
+    "yearFrom": 1871,
+    "yearTo": 1871,
+    "themes": [
+     "port cities",
+     "trade",
+     "modernisation"
+    ],
+    "roles": [
+     "anchor"
+    ],
+    "status": "on_display",
+    "limitLuxHours": 15000,
+    "windowDays": 365,
+    "minViewingLux": 50,
+    "onDisplay": true
+   },
+   {
+    "id": "OBJ-TX-1925",
+    "title": "Machine-woven silk panel (1925)",
+    "medium": "textile",
+    "sensitivity": "high",
+    "yearFrom": 1920,
+    "yearTo": 1930,
+    "themes": [
+     "industry",
+     "trade",
+     "everyday life"
+    ],
+    "roles": [
+     "context"
+    ],
+    "status": "on_display",
+    "limitLuxHours": 30000,
+    "windowDays": 365,
+    "minViewingLux": 50,
+    "onDisplay": true
+   },
+   {
+    "id": "OBJ-MS-1789",
+    "title": "Merchant guild ledger (1789)",
+    "medium": "manuscript",
+    "sensitivity": "high",
+    "yearFrom": 1785,
+    "yearTo": 1795,
+    "themes": [
+     "trade",
+     "guilds",
+     "record keeping"
+    ],
+    "roles": [
+     "evidence"
+    ],
+    "status": "on_display",
+    "limitLuxHours": 12000,
+    "windowDays": 365,
+    "minViewingLux": 30,
+    "onDisplay": true
+   },
+   {
+    "id": "OBJ-WC-1868",
+    "title": "Customs House Pier, watercolour (1868)",
+    "medium": "watercolor",
+    "sensitivity": "high",
+    "yearFrom": 1866,
+    "yearTo": 1870,
+    "themes": [
+     "port cities",
+     "trade"
+    ],
+    "roles": [
+     "anchor",
+     "context"
+    ],
+    "status": "available",
+    "limitLuxHours": 15000,
+    "windowDays": 365,
+    "minViewingLux": 50,
+    "onDisplay": false
+   },
+   {
+    "id": "OBJ-PR-1880",
+    "title": "Steamship timetable print (1880)",
+    "medium": "print",
+    "sensitivity": "medium",
+    "yearFrom": 1878,
+    "yearTo": 1882,
+    "themes": [
+     "modernisation",
+     "trade"
+    ],
+    "roles": [
+     "context"
+    ],
+    "status": "available",
+    "limitLuxHours": 150000,
+    "windowDays": 365,
+    "minViewingLux": 50,
+    "onDisplay": false
+   },
+   {
+    "id": "OBJ-DR-1950",
+    "title": "Department store poster sketch (1950)",
+    "medium": "drawing",
+    "sensitivity": "high",
+    "yearFrom": 1950,
+    "yearTo": 1950,
+    "themes": [
+     "consumer culture"
+    ],
+    "roles": [
+     "anchor"
+    ],
+    "status": "available",
+    "limitLuxHours": 15000,
+    "windowDays": 365,
+    "minViewingLux": 50,
+    "onDisplay": false
+   },
+   {
+    "id": "OBJ-MS-1792",
+    "title": "Ship manifest, bound (1792)",
+    "medium": "manuscript",
+    "sensitivity": "high",
+    "yearFrom": 1790,
+    "yearTo": 1794,
+    "themes": [
+     "trade",
+     "record keeping",
+     "port cities"
+    ],
+    "roles": [
+     "evidence"
+    ],
+    "status": "available",
+    "limitLuxHours": 15000,
+    "windowDays": 365,
+    "minViewingLux": 30,
+    "onDisplay": false
+   },
+   {
+    "id": "OBJ-MS-1801",
+    "title": "Guild membership roll (1801)",
+    "medium": "document",
+    "sensitivity": "high",
+    "yearFrom": 1799,
+    "yearTo": 1803,
+    "themes": [
+     "guilds"
+    ],
+    "roles": [
+     "evidence"
+    ],
+    "status": "resting",
+    "limitLuxHours": 15000,
+    "windowDays": 365,
+    "minViewingLux": 50,
+    "onDisplay": false
+   },
+   {
+    "id": "OBJ-TX-1930",
+    "title": "Printed cotton sample book (1930)",
+    "medium": "textile",
+    "sensitivity": "high",
+    "yearFrom": 1928,
+    "yearTo": 1932,
+    "themes": [
+     "industry",
+     "everyday life"
+    ],
+    "roles": [
+     "context"
+    ],
+    "status": "available",
+    "limitLuxHours": 15000,
+    "windowDays": 365,
+    "minViewingLux": 50,
+    "onDisplay": false
+   }
+  ]
+ },
+ "subs": {
+  "slotId": "S2",
+  "from": "2027-02-13",
+  "to": "2027-02-26",
+  "candidates": [
+   {
+    "objectId": "OBJ-WC-1868",
+    "title": "Customs House Pier, watercolour (1868)",
+    "score": 72,
+    "reasons": [
+     "Shares themes: port cities, trade",
+     "Period 1866–1870 (original 1871–1871)",
+     "Can play the \"anchor\" role in the story",
+     "Same material family (works-on-paper)",
+     "Uses 30% of its own budget at 50 lx"
+    ],
+    "headroom": 0.7
+   },
+   {
+    "objectId": "OBJ-MS-1792",
+    "title": "Ship manifest, bound (1792)",
+    "score": 31,
+    "reasons": [
+     "Shares themes: trade, port cities",
+     "Period 1790–1794 (original 1871–1871)",
+     "Uses 30% of its own budget at 50 lx"
+    ],
+    "headroom": 0.7
+   }
+  ]
+ },
+ "world": {
+  "country": "US",
+  "kind": "exhibitions",
+  "available": true,
+  "source": "Art Institute of Chicago API (preview fixture)",
+  "items": [
+   {
+    "source": "preview",
+    "title": "PREVIEW FIXTURE — ongoing exhibition layout",
+    "venue": "Fixture venue",
+    "start": "2026-11-01",
+    "end": "2027-03-01",
+    "untrusted": true,
+    "status": "current"
+   },
+   {
+    "source": "artic.edu",
+    "title": "John Marin's Watercolors: A Medium for Modernism",
+    "venue": "Art Institute of Chicago",
+    "start": "2011-01-22",
+    "end": "2011-04-17",
+    "untrusted": true,
+    "status": "past"
+   },
+   {
+    "source": "artic.edu",
+    "title": "Watercolors by Winslow Homer: The Color of Light",
+    "venue": "Gallery 270",
+    "start": "2008-02-16",
+    "end": "2008-05-11",
+    "untrusted": true,
+    "status": "past"
+   },
+   {
+    "source": "artic.edu",
+    "title": "American Naturalist Watercolors of the 19th and 20th Centuries",
+    "venue": "Art Institute of Chicago",
+    "start": "1986-07-16",
+    "untrusted": true,
+    "status": "past"
+   },
+   {
+    "source": "artic.edu",
+    "title": "Margaret Fisher, Drawings and Watercolors",
+    "venue": "Art Institute of Chicago",
+    "start": "1975-09-24",
+    "end": "1975-11-02",
+    "untrusted": true,
+    "status": "past"
+   },
+   {
+    "source": "artic.edu",
+    "title": "Untitled record without dates",
+    "venue": "Art Institute of Chicago",
+    "untrusted": true,
+    "status": "unknown"
+   }
+  ]
+ }
+}
