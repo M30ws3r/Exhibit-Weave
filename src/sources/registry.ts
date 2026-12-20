@@ -98,7 +98,7 @@ export async function searchSources(country: CountryV2, query: string, fetcher: 
 async function searchRaw(country: CountryV2, query: string, fetcher: Fetcher, today: string): Promise<SourceResultV2> {
   switch (country) {
     case 'US':
-      return searchUnitedStates(fetcher, query);
+      return searchUnitedStates(fetcher, query, today);
     case 'FR':
       return searchParis(fetcher, query, today);
     case 'KR':

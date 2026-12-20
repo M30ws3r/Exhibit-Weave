@@ -144,3 +144,25 @@ test('registry: exhibition schedules ranked current → upcoming → past, with 
   assert.equal(past.items[0]!.title, 'b');
   assert.match(past.note!, /No current or upcoming/);
 });
+
+test('US: asks AIC for not-yet-ended exhibitions first, falls back to full history', async () => {
+  const { searchUnitedStates } = await import('../src/sources/us-artic');
+  const now = JSON.stringify({ data: [{ title: 'Now: Watercolors', aic_start_at: '2026-10-01T00:00:00-05:00', aic_end_at: '2027-02-01T00:00:00-06:00' }] });
+  const calls: Call[] = [];
+  const r = await searchUnitedStates(fake([{ body: now }], calls), 'watercolor', '2026-12-21');
+  assert.equal(calls.length, 1);
+  const es = JSON.parse(new URL(calls[0]!.url).searchParams.get('params')!);
+  assert.deepEqual(es, { query: { range: { aic_end_at: { gte: 'now/d' } } }, q: 'watercolor' });
+  assert.equal(r.items[0]!.title, 'Now: Watercolors');
+
+  const old = JSON.stringify({ data: [{ title: 'Old show', aic_start_at: '1975-09-24T00:00:00-05:00', aic_end_at: '1975-11-02T00:00:00-06:00' }] });
+  const calls2: Call[] = [];
+  const r2 = await searchUnitedStates(fake([{ status: 500, body: '' }, { body: old }], calls2), 'watercolor', '2026-12-21');
+  // Filter ignored upstream (old rows come back) → also falls back.
+  const calls3: Call[] = [];
+  await searchUnitedStates(fake([{ body: old }, { body: old }], calls3), 'watercolor', '2026-12-21');
+  assert.equal(calls3.length, 2);
+  assert.equal(calls2.length, 2);
+  assert.equal(new URL(calls2[1]!.url).searchParams.get('q'), 'watercolor');
+  assert.equal(r2.items[0]!.title, 'Old show');
+});
