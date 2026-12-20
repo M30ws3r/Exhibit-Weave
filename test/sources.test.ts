@@ -115,3 +115,20 @@ test('http: only allowlisted https hosts', async () => {
   await assert.rejects(fetchText(f, 'http://api.europeana.eu/'));
   assert.equal(await fetchText(f, 'https://museumcollection.tokyo/works/'), 'x');
 });
+
+test('DE: DDB v2 museum search, Solr syntax stripped, attribution attached, item link built', async () => {
+  const { searchGermany } = await import('../src/sources/de-ddb');
+  const calls: Call[] = [];
+  const body = JSON.stringify({ response: { numFound: 1, docs: [{ id: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', label: 'Aquarell: Hafen bei Nacht', provider_fct: ['Kunsthalle Bremen'] }] } });
+  const r = await searchGermany(fake([{ body }], calls), 'Aquarell" OR *:*');
+  const u = new URL(calls[0]!.url);
+  assert.equal(u.hostname, 'api.deutsche-digitale-bibliothek.de');
+  assert.equal(u.pathname, '/2/search/index/search/select');
+  assert.equal(u.searchParams.get('fq'), 'sector_fct:sec_06');
+  assert.equal(u.searchParams.get('q'), 'Aquarell OR');
+  assert.equal(r.attribution?.text, 'Powered by Deutsche Digitale Bibliothek');
+  assert.equal(r.items[0]!.venue, 'Kunsthalle Bremen');
+  assert.equal(r.items[0]!.url, 'https://www.deutsche-digitale-bibliothek.de/item/ABCDEFGHIJKLMNOPQRSTUVWXYZ234567');
+  const empty = await searchGermany(fake([{ body }]), '');
+  assert.equal(empty.items.length, 0);
+});

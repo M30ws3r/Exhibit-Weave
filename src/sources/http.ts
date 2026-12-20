@@ -10,6 +10,7 @@ export const SOURCE_HOSTS = new Set([
   'apis.data.go.kr',
   'museumcollection.tokyo',
   'api.europeana.eu',
+  'api.deutsche-digitale-bibliothek.de',
 ]);
 
 const TIMEOUT_MS = 8000;

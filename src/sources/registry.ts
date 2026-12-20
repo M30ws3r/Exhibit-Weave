@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { cleanText } from '../security/validate';
 import { searchExhibitions, type Fetcher } from './exhibitions';
+import { searchGermany } from './de-ddb';
 import { searchParis } from './fr-paris';
 import { searchItaly } from './it-europeana';
 import { searchJapan } from './jp-tomuco';
@@ -14,7 +15,7 @@ import { searchKorea } from './kr-cultureinfo';
  *   kind = 'collections' → works held by other institutions (loan candidates for substitution)
  */
 
-export const countryV2 = z.enum(['US', 'FR', 'KR', 'JP', 'IT', 'CN']);
+export const countryV2 = z.enum(['US', 'FR', 'KR', 'JP', 'IT', 'DE', 'CN']);
 export type CountryV2 = z.infer<typeof countryV2>;
 
 export const searchInputV2 = z.object({
@@ -40,6 +41,8 @@ export interface SourceResultV2 {
   available: boolean;
   source: string;
   note?: string;
+  /** Attribution the provider requires to be shown with its data (e.g. DDB "Powered by"). */
+  attribution?: { text: string; href: string };
   items: ExternalItem[];
 }
 
@@ -49,6 +52,7 @@ export const COUNTRY_TZ: Record<CountryV2, string> = {
   KR: 'Asia/Seoul',
   JP: 'Asia/Tokyo',
   IT: 'Europe/Rome',
+  DE: 'Europe/Berlin',
   CN: 'Asia/Shanghai',
 };
 
@@ -66,6 +70,8 @@ export async function searchSources(country: CountryV2, query: string, fetcher: 
       return searchJapan(fetcher, query);
     case 'IT':
       return searchItaly(fetcher, query);
+    case 'DE':
+      return searchGermany(fetcher, query);
     case 'CN':
       return {
         country: 'CN', kind: 'exhibitions', available: false, source: 'not connected', items: [],

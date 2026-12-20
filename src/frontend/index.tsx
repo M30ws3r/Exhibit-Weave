@@ -20,6 +20,7 @@ import ForgeReconciler, {
   xcss,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
+import { SourceAttribution } from './SourceAttribution';
 
 /* UI Kit renders through Atlassian's own components (no raw HTML), so remote text cannot inject markup. */
 
@@ -42,6 +43,7 @@ interface Scenario {
 interface SafeErr { error: { message: string; ref: string } }
 interface WorldResult {
   available: boolean; source: string; note?: string; kind: 'exhibitions' | 'collections';
+  attribution?: { text: string; href: string };
   items: { title: string; venue: string; start?: string; end?: string; dated?: string }[];
 }
 
@@ -241,6 +243,7 @@ function World() {
     { label: 'Korea', value: 'KR' },
     { label: 'Japan (Tokyo collections)', value: 'JP' },
     { label: 'Italy (collections)', value: 'IT' },
+    { label: 'Germany (museum collections)', value: 'DE' },
     { label: 'China', value: 'CN' },
   ];
   const [country, setCountry] = useState('US');
@@ -285,6 +288,7 @@ function World() {
               <Lozenge appearance={res.kind === 'collections' ? 'new' : 'inprogress'}>{res.kind === 'collections' ? 'Collection works' : 'Exhibition schedule'}</Lozenge>
             </Inline>
             {res.note && <Text size="small" color="color.text.subtle">{res.note}</Text>}
+            <SourceAttribution attribution={res.attribution} />
             <DynamicTable
               head={{
                 cells: (res.kind === 'collections' ? ['Work', 'Held by', 'Date', ''] : ['Exhibition', 'Venue', 'From', 'To']).map((c, i) => ({ key: String(i), content: c })),
