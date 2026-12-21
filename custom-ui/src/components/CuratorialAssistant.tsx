@@ -6,11 +6,12 @@ import { IS_DEMO } from '../mode';
 
 export const AGENT = { type: 'forge' as const, agentKey: 'exhibitweave-agent', agentName: 'ExhibitWeave' };
 
+// [numeral, question, Rovo action, extension in days for the same forecast in the Exposure Planner]
 const PROMPTS = [
-  ['I', 'What happens if we extend Ports & Ledgers by two weeks?', 'forecast-exposure'],
-  ['II', 'Which objects in Ports & Ledgers are closest to their exposure limits?', 'forecast-exposure'],
-  ['III', 'Which artworks could replace slot S2 and preserve the exhibition narrative?', 'suggest-substitutes'],
-  ['IV', 'What should be replaced first if Ports & Ledgers runs two more weeks?', 'forecast-exposure'],
+  ['I', 'What happens if we extend Ports & Ledgers by two weeks?', 'forecast-exposure', 14],
+  ['II', 'Which objects in Ports & Ledgers are closest to their exposure limits?', 'forecast-exposure', 0],
+  ['III', 'Which artworks could replace slot S2 and preserve the exhibition narrative?', 'suggest-substitutes', 14],
+  ['IV', 'What should be replaced first if Ports & Ledgers runs two more weeks?', 'forecast-exposure', 14],
 ] as const;
 
 /** Opens the real ExhibitWeave Rovo agent with a prepared question. Answers appear in Rovo, not here. */
@@ -18,14 +19,17 @@ export function openAssistant(prompt?: string) {
   return rovo.open({ ...AGENT, prompt });
 }
 
-export function CuratorialAssistant({ paused }: { paused: boolean }) {
+/** Without Rovo (or if it fails to open), each question opens the same forecast in the Exposure Planner. */
+export function CuratorialAssistant({ paused, onLocal }: { paused: boolean; onLocal: (extendDays: number) => void }) {
   const [enabled, setEnabled] = useState<boolean | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => { rovo.isEnabled().then(setEnabled).catch(() => setEnabled(false)); }, []);
 
-  const ask = async (p?: string) => {
+  const rovoOn = !IS_DEMO && enabled === true;
+  const ask = async (p?: string, days?: number) => {
     setError(false);
-    try { await openAssistant(p); } catch { setError(true); }
+    if (!rovoOn) { if (days !== undefined) onLocal(days); return; }
+    try { await openAssistant(p); } catch { if (days !== undefined) onLocal(days); else setError(true); }
   };
 
   return (
@@ -40,24 +44,24 @@ export function CuratorialAssistant({ paused }: { paused: boolean }) {
       </div>
 
       {IS_DEMO && (
-        <div className="ew-notice" style={{ marginTop: 24 }}>This is the offline demo, so Rovo is not available here. Installed in Jira, each question below opens the ExhibitWeave agent in the Rovo side panel, where it runs the same forecast and answers with a table.</div>
+        <div className="ew-notice" style={{ marginTop: 24 }}>This is the offline demo, so Rovo is not available here. Each question below opens the same forecast in the Exposure Planner. Installed in Jira with Rovo, it opens the ExhibitWeave agent in the Rovo side panel, which answers with a table.</div>
       )}
       {!IS_DEMO && enabled === false && (
-        <div className="ew-notice" style={{ marginTop: 24 }}>Rovo is not enabled on this site, so the ExhibitWeave agent cannot be opened from here. The Exposure Planner works without it.</div>
+        <div className="ew-notice" style={{ marginTop: 24 }}>Rovo is not enabled on this site, so each question below opens the same forecast in the Exposure Planner. With Rovo enabled, it opens the ExhibitWeave agent in the Rovo side panel.</div>
       )}
       {error && <div className="ew-notice" data-t="error" style={{ marginTop: 24 }}>Rovo could not be opened. Try again, or open Rovo from the Jira top bar and choose the ExhibitWeave agent.</div>}
 
       <div className="ew-assist">
         <section>
           <div className="ew-section__head"><h2><small>Curatorial assistant</small>Prepared questions</h2></div>
-          {PROMPTS.map(([n, p, tool]) => (
-            <button key={n} className="ew-prompt" onClick={() => void ask(p)} disabled={enabled === false}>
+          {PROMPTS.map(([n, p, tool, days]) => (
+            <button key={n} className="ew-prompt" onClick={() => void ask(p, days)} title={rovoOn ? 'Opens in Rovo' : 'Opens the Exposure Planner'}>
               <span className="serif" style={{ color: 'var(--ew-sienna-text)', fontStyle: 'italic' }}>{n}</span>
               <span className="serif">{p}</span>
-              <span className="mono muted" style={{ fontSize: 11 }}>{tool}</span>
+              <span className="mono muted" style={{ fontSize: 11 }}>{rovoOn ? tool : days ? `planner +${days}` : 'planner'}</span>
             </button>
           ))}
-          <button className="ew-btn ew-btn--ink" style={{ marginTop: 8 }} onClick={() => void ask()} disabled={enabled === false}>Open a blank conversation <span aria-hidden="true">→</span></button>
+          <button className="ew-btn ew-btn--ink" style={{ marginTop: 8 }} onClick={() => void ask()} disabled={!rovoOn}>Open a blank conversation <span aria-hidden="true">→</span></button>
           <p className="muted" style={{ fontSize: 13, marginTop: 14 }}>Questions open in the Rovo side panel and are answered by the ExhibitWeave agent using the same actions as this page. Creating Jira tasks always asks for your confirmation.</p>
         </section>
         <aside className="ew-note" aria-label="How answers are organised">

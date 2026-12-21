@@ -32,6 +32,14 @@ html = html.replace(/<script type="module"[^>]*src="\.\/assets\/([^"]+)"[^>]*><\
   return `<script type="module">${js}</script>`;
 });
 html = html.replace(/<link rel="modulepreload"[^>]*>/g, '');
+// Favicon from the build root (public/), so the single file makes no request for it.
+html = html.replace(/<link rel="icon"([^>]*)href="\.\/([^"\/]+\.svg)"([^>]*)>/g, (_m: string, a: string, file: string, b: string) => {
+  try {
+    return `<link rel="icon"${a}href="data:image/svg+xml;base64,${readFileSync(join(dir, file)).toString('base64')}"${b}>`;
+  } catch {
+    return '';
+  }
+});
 if (/\.\/assets\//.test(html)) throw new Error('unresolved asset reference left in HTML');
 writeFileSync(out, html);
 console.log(`${out}: ${(html.length / 1024).toFixed(0)} KB`);

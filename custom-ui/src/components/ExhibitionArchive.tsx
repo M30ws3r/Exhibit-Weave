@@ -16,11 +16,12 @@ const COUNTRIES: Array<[CountryCode, string, string]> = [
   ['CN', 'China', 'trade fairs only'],
 ];
 /** Grouped by what each open-data source actually lists, so collection works are never read as live shows. */
+// Only sources that publish live exhibition schedules are shown here. Japan, Italy, Germany and China have no
+// open live exhibition API we could verify; their collection sources stay available to the Rovo action only.
 const GROUPS: Array<[string, CountryCode[]]> = [
   ['Live exhibition schedules', ['US', 'FR', 'KR']],
-  ['Loan candidates · collection works', ['JP', 'IT', 'DE']],
-  ['No open source', ['CN']],
 ];
+const SHOWN = new Set<CountryCode>(GROUPS.flatMap(([, codes]) => codes));
 const COUNTRY_NAME = Object.fromEntries(COUNTRIES.map(([c, n]) => [c, n])) as Record<CountryCode, string>;
 const DDB_LOGO = 'https://www.deutsche-digitale-bibliothek.de/assets/ddb-logo-lg-09861113a626a68e170a03d1cba40d51.svg';
 
@@ -63,7 +64,7 @@ function ExhibitionCard({ item, kind, country }: { item: ExternalItem; kind: Sou
 
 /** International archive: featured → gallery → archive list, with a table view for quick comparison. */
 export function ExhibitionArchive({ paused }: { paused: boolean }) {
-  const [country, setCountry] = useState<CountryCode>((prefs.get('country') as CountryCode) ?? 'US');
+  const [country, setCountry] = useState<CountryCode>(() => { const c = prefs.get('country') as CountryCode | null; return c && SHOWN.has(c) ? c : 'US'; });
   const [q, setQ] = useState('');
   const [res, setRes] = useState<SourceResult>();
   const [loading, setLoading] = useState(false);
@@ -108,6 +109,9 @@ export function ExhibitionArchive({ paused }: { paused: boolean }) {
               </div>
             </div>
           ))}
+          <p className="muted" style={{ fontSize: 12, margin: 0, alignSelf: 'end', maxWidth: 520 }}>
+            Japan, Italy, Germany and China publish no open, live exhibition-schedule API that ExhibitWeave could verify, so they are not listed.
+          </p>
         </div>
         <div className="ew-search">
           <input className="ew-input" aria-label="Keyword" placeholder="Keyword — watercolour, textile, photography…" value={q} maxLength={80} onChange={(e) => setQ(e.target.value)} />

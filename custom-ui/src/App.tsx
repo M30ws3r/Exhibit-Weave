@@ -67,7 +67,7 @@ export function App() {
         )}
         {view === 'planner' && <ExposurePlanner initialExtend={extend} paused={paused} />}
         {view === 'worldwide' && <ExhibitionArchive paused={paused} />}
-        {view === 'assistant' && <CuratorialAssistant paused={paused} />}
+        {view === 'assistant' && <CuratorialAssistant paused={paused} onLocal={(d) => go('planner', { extendDays: d })} />}
       </main>
     </div>
   );
