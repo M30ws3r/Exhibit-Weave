@@ -16,7 +16,7 @@ export function LivingGalleryHero({ go, paused, exhibitionTitle, venueName, obje
 }) {
   return (
     <section className="ew-hero ew-dark" aria-label="ExhibitWeave">
-      <ArtisticBackground src={gallery} focus={[0.7, 0.5]} pointer paused={paused} />
+      <ArtisticBackground src={gallery} focus={[0.7, 0.5]} pointer paused={paused} variant="hero" />
       <div className="ew-hero__shade" />
       <div className="ew-hero__content">
         <div />

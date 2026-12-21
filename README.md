@@ -65,6 +65,31 @@ The screenshot below uses **preview data** to illustrate the layout. When an ima
 
 </details>
 
+## Design: A Day in Light
+
+*Light changes. Memory remains.*
+
+The gallery behind ExhibitWeave is painted, and the painting lives through one day in 84 seconds: dawn, morning, noon, afternoon, sunset, night, midnight and back to dawn. A WebGL shader renders it in real time. The statue, the architecture and the window stay fixed. Pigment, light, reflections and stars change.
+
+![Seven times of day rendered from the same painting, from sepia dawn to starlit midnight](docs/exhibitweave/daylight-phases.webp)
+
+- **Afternoon is the original painting.** The other phases grade the same image: sepia dawn, ivory morning, clear noon, vermilion sunset, indigo night and silver-blue midnight.
+- **The sun moves behind the leaded window** at sunrise and sunset. The floor picks up its reflection.
+- **Stars are fixed to the sky and the window.** They never appear over the statue, the text or the navigation. Each star twinkles slowly at its own rate, with no flashes.
+- **One clock for the whole app.** Moving from the Gallery to the Exposure Planner continues the same time of day. Pause holds the exact frame, and resume carries on from it.
+- **Work screens stay calm.** Banners run the same day at 45% strength. Tables, charts, forms and the Safe / Caution / Critical colours never change with the light.
+- **Decoration only.** The simulated daylight never enters the exposure calculations.
+- **Accessibility and performance.** With reduced motion, or without WebGL, you see the original afternoon painting. Rendering pauses when the tab or canvas is hidden, steps down on slow devices and releases the GPU context on unmount.
+
+<details>
+<summary>View the restrained banner in morning, sunset and midnight light</summary>
+
+![The Exhibitions Worldwide banner at morning, sunset and midnight at 45% strength](docs/exhibitweave/banner-daylight.webp)
+
+</details>
+
+A compressed [28-second recording](docs/exhibitweave/a-day-in-light-28s.mp4) shows the full cycle. The cycle length is a single setting (`cycleDuration` in `custom-ui/src/art/daylight.ts`). A demo build can also set it with `VITE_EW_DAYLIGHT_CYCLE=28`.
+
 ## Scope and safeguards
 
 - **Planning inputs** come from the exhibition schedule, recorded exposure history and object-specific light limits. ExhibitWeave does not measure light or control gallery fixtures.

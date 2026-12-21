@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gallery from '../src/assets/gallery-1672.webp';
+import { daylightClock } from '../src/art/daylight';
 import { ArtisticBackground } from '../src/components/ArtisticBackground';
 import { ConservationStatus } from '../src/components/ConservationStatus';
 import { ExhibitWeaveLogo, Wordmark } from '../src/components/ExhibitWeaveLogo';
@@ -86,6 +87,7 @@ function SamplePlan({ open, initial, onClose }: { open: boolean; initial: string
 
 export function Landing() {
   const [paused, setPaused] = useState(false);
+  useEffect(() => { daylightClock.setPaused(paused); }, [paused]);
   const [dialog, setDialog] = useState<{ open: boolean; key: string }>({ open: false, key: '0' });
   const show = (key: string) => setDialog({ open: true, key });
 
@@ -102,7 +104,7 @@ export function Landing() {
       </header>
       <main>
         <section className="ew-hero ew-dark lp-hero" aria-label="ExhibitWeave">
-          <ArtisticBackground src={gallery} focus={[0.7, 0.5]} pointer paused={paused} />
+          <ArtisticBackground src={gallery} focus={[0.7, 0.5]} pointer paused={paused} variant="hero" />
           <div className="ew-hero__shade" />
           <div className="ew-hero__content">
             <div />

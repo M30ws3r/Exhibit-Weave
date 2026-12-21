@@ -68,6 +68,12 @@ img { max-width: 100%; display: block; }
 .ew-art img, .ew-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ew-art canvas { opacity: 0; transition: opacity 600ms var(--ew-ease); }
 .ew-art canvas.ready { opacity: 1; }
+.ew-art canvas.instant { transition: none; }
+/* Day cycle: bright phases (morning, noon, sunset) deepen the shade behind the type.
+   --ew-daylight-shade (0..1) is written a few times per second by the renderer, never per frame. */
+.ew-hero__shade::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--ew-daylight-shade, 0) * 0.75); transition: opacity 900ms linear;
+  background: linear-gradient(90deg, #08141f 0%, #08141fcc 30%, #08141f55 52%, transparent 70%), linear-gradient(#08141f66, transparent 18%); }
+.ew-banner .ew-hero__shade::after { background: linear-gradient(90deg, #08141f 0%, #08141fb3 36%, transparent 66%), linear-gradient(transparent 45%, #08131c99); }
 
 /* ── Page frame ──────────────────────────────────────────── */
 .ew-page { padding: 0 clamp(20px, 4vw, 56px) 72px; }

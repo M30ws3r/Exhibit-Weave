@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { rovo } from '@forge/bridge';
 import { api, prefs } from './api';
+import { daylightClock } from './art/daylight';
 import { CuratorialAssistant, openAssistant } from './components/CuratorialAssistant';
 import { ExhibitionArchive } from './components/ExhibitionArchive';
 import { ExposurePlanner } from './components/ExposurePlanner';
@@ -19,6 +20,9 @@ export function App() {
   const [extend, setExtend] = useState<number | undefined>();
   const [hero, setHero] = useState<Catalog>();
   const [rovoOn, setRovoOn] = useState(false);
+
+  // One day-cycle clock for the session: pausing freezes the time of day on every screen.
+  useEffect(() => { daylightClock.setPaused(paused); }, [paused]);
 
   useEffect(() => {
     rovo.isEnabled().then(setRovoOn).catch(() => setRovoOn(false));
