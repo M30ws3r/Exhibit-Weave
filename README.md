@@ -1,3 +1,5 @@
+
+https://github.com/user-attachments/assets/bae53ce6-9ebe-455f-8d30-7d751ea4cf02
 # Exhibit Weave
 박물관·미술관 전시품의 잔여 노출 예산 및 대체 전시 설계 AI 에이전트
 
@@ -8,7 +10,7 @@
 
 ExhibitWeave is an **Atlassian Forge app for Jira and Rovo** that helps museum teams plan exhibition changes. It checks each object's light exposure, identifies when it should come off display, and suggests a replacement that can tell the same part of the story.
 
-<img width="1440" height="860" alt="landing-hero" src="https://github.com/user-attachments/assets/2659f8ed-a0d7-4601-a4e1-ff6a6833d7d5" />
+https://github.com/user-attachments/assets/d285c4d5-00ba-4baa-a0f0-7c98e81827ef
 
 ## What happens if we extend the exhibition by two weeks?
 
@@ -16,7 +18,7 @@ ExhibitWeave is an **Atlassian Forge app for Jira and Rovo** that helps museum t
 
 ### Try the sample without Jira
 
-1. Download [demo.html](docs/exhibitweave/demo.html) using **Download raw file** on GitHub, then open the saved file in a browser.
+1. Open the [live demo](https://m30ws3r.github.io/Exhibit-Weave/exhibitweave/demo.html) in your browser, or download [demo.html](docs/exhibitweave/demo.html) and open it offline.
 2. Choose **See the sample plan** to check the original run.
 3. Select **+ 2 weeks** and compare the proposed swaps. Try **+ 1 week** or **+ 4 weeks** to see how the plan changes.
 
