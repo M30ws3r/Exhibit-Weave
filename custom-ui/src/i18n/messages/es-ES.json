@@ -285,5 +285,6 @@
  "v.status.onLoan": "en préstamo",
  "v.status.resting": "en reposo",
  "v.order.chronological": "cronológico",
- "v.order.thematic": "temático"
+ "v.order.thematic": "temático",
+ "ww.searchedAs": "Buscado como «{term}»"
 }

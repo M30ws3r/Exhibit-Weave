@@ -285,5 +285,6 @@
  "v.status.onLoan": "laenul",
  "v.status.resting": "puhkab",
  "v.order.chronological": "kronoloogiline",
- "v.order.thematic": "temaatiline"
+ "v.order.thematic": "temaatiline",
+ "ww.searchedAs": "Otsiti kujul „{term}”"
 }

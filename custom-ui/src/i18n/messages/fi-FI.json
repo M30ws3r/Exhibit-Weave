@@ -285,5 +285,6 @@
  "v.status.onLoan": "lainassa",
  "v.status.resting": "lepäämässä",
  "v.order.chronological": "kronologinen",
- "v.order.thematic": "temaattinen"
+ "v.order.thematic": "temaattinen",
+ "ww.searchedAs": "Haettu muodossa ”{term}”"
 }

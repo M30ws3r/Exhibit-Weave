@@ -285,5 +285,6 @@
  "v.status.onLoan": "貸出中",
  "v.status.resting": "休養中",
  "v.order.chronological": "年代順",
- "v.order.thematic": "テーマ別"
+ "v.order.thematic": "テーマ別",
+ "ww.searchedAs": "「{term}」で検索"
 }

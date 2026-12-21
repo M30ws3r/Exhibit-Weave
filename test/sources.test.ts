@@ -194,3 +194,54 @@ test('US: asks AIC for not-yet-ended exhibitions first, falls back to full histo
   assert.equal(new URL(calls2[1]!.url).searchParams.get('q'), 'watercolor');
   assert.equal(r2.items[0]!.title, 'Old show');
 });
+
+test('keywords: art terms map to each source language; unknown words stay as typed', async () => {
+  const { localizeKeyword } = await import('../src/sources/keywords');
+  for (const q of ['water lily', 'waterlily', 'Water-Lilies', 'water lilies', 'Nymphéas']) {
+    assert.equal(localizeKeyword(q, 'ko').term, '수련', q);
+  }
+  assert.deepEqual(localizeKeyword('water lily', 'fr'), { term: 'nymphéas', changed: true });
+  assert.deepEqual(localizeKeyword('수련', 'en'), { term: 'water lily', changed: true });
+  assert.equal(localizeKeyword('Monet water lilies', 'ko').term, '모네 수련');
+  assert.equal(localizeKeyword('watercolor', 'ko').term, '수채화');
+  assert.equal(localizeKeyword('반 고흐', 'en').term, 'van gogh');
+  assert.deepEqual(localizeKeyword('Hanbit', 'ko'), { term: 'Hanbit', changed: false });
+  assert.deepEqual(localizeKeyword('수련', 'ko'), { term: '수련', changed: false });
+  assert.deepEqual(localizeKeyword('', 'ko'), { term: '', changed: false });
+  // "water lily" in every interface language reaches the Korean source as 수련
+  for (const q of ['Seerosen', 'nenúfares', 'ninfee', 'ninfeias', 'waterlelies', 'näckrosor', 'åkander', 'vannliljer', 'lumpeet',
+    'lekníny', 'lekno', 'lilie wodne', 'tavirózsa', 'nuferi', 'vesiroosid', 'vatnalilja', 'nilüfer', 'кувшинки', '睡蓮', 'スイレン', '睡莲', 'زنابق الماء']) {
+    assert.equal(localizeKeyword(q, 'ko').term, '수련', q);
+  }
+  assert.equal(localizeKeyword('Monet Seerosen', 'ko').term, '모네 수련');
+  assert.equal(localizeKeyword('ACUARELA', 'fr').term, 'aquarelle');
+  assert.equal(localizeKeyword('Işık', 'ko').term, '빛');
+  const { glossaryCollisions } = await import('../src/sources/keywords');
+  assert.deepEqual(glossaryCollisions(), []);
+});
+
+test('registry: an English keyword searches Korea in Korean, and falls back to the words as typed', async () => {
+  const prev = process.env.EW_DATA_GO_KR_SERVICE_KEY;
+  process.env.EW_DATA_GO_KR_SERVICE_KEY = 'k';
+  try {
+    const calls: Call[] = [];
+    const r = await searchSources('KR', 'water lily', fake([{ body: KR_XML }], calls), '2026-12-19');
+    assert.equal(new URL(calls[0]!.url).searchParams.get('keyword'), '수련');
+    assert.equal(r.searchedAs, '수련');
+    assert.equal(calls.length, 1);
+
+    const empty = KR_XML.replace(/<items>[\s\S]*<\/items>/, '<items></items>');
+    const calls2: Call[] = [];
+    const r2 = await searchSources('KR', 'watercolor', fake([{ body: empty }, { body: KR_XML }], calls2), '2026-12-19');
+    assert.deepEqual(calls2.map((c) => new URL(c.url).searchParams.get('keyword')), ['수채화', 'watercolor']);
+    assert.equal(r2.items.length, 1);
+    assert.equal(r2.searchedAs, undefined);
+
+    const calls3: Call[] = [];
+    await searchSources('KR', '수련', fake([{ body: KR_XML }], calls3), '2026-12-19');
+    assert.equal(calls3.length, 1);
+    assert.equal(new URL(calls3[0]!.url).searchParams.get('keyword'), '수련');
+  } finally {
+    if (prev === undefined) delete process.env.EW_DATA_GO_KR_SERVICE_KEY; else process.env.EW_DATA_GO_KR_SERVICE_KEY = prev;
+  }
+});

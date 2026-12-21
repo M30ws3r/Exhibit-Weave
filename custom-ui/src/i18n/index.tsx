@@ -103,6 +103,7 @@ const PATTERNS: Array<[RegExp, (t: T, m: RegExpMatchArray) => string]> = [
   [/^Service key not accepted yet/, (t) => t('be.note.krKeyPending')],
   [/^Daily or per-second call limit reached\.$/, (t) => t('be.note.krLimit')],
   [/^Provider returned an error\.$/, (t) => t('be.note.providerError')],
+  [/^No current or upcoming exhibitions matched — showing the most recent past exhibitions for reference\.$/, (t) => t('ww.noLive')],
   [/^This open-data service did not respond just now\. Try again in a moment\.$/, (t) => t('be.note.noResponse')],
   [/^Live lookups run inside Jira\. This offline demo includes a snapshot of United States results only\.$/, (t) => t('be.note.demoUsOnly')],
   [/^Offline demo: results captured from the live lookup on (\S+)\. Inside Jira this search is live\.$/, (t, m) => t('be.note.demoSnapshot', { date: m[1]! })],

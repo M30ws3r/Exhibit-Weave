@@ -285,5 +285,6 @@
  "v.status.onLoan": "대여 중",
  "v.status.resting": "휴식 중",
  "v.order.chronological": "연대순",
- "v.order.thematic": "주제별"
+ "v.order.thematic": "주제별",
+ "ww.searchedAs": "“{term}”(으)로 검색함"
 }

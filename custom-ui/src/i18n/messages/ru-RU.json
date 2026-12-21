@@ -285,5 +285,6 @@
  "v.status.onLoan": "на выдаче",
  "v.status.resting": "на отдыхе",
  "v.order.chronological": "хронологический",
- "v.order.thematic": "тематический"
+ "v.order.thematic": "тематический",
+ "ww.searchedAs": "Искали как «{term}»"
 }

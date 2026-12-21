@@ -285,5 +285,6 @@
  "v.status.onLoan": "í láni",
  "v.status.resting": "í hvíld",
  "v.order.chronological": "tímaröð",
- "v.order.thematic": "eftir þema"
+ "v.order.thematic": "eftir þema",
+ "ww.searchedAs": "Leitað sem „{term}“"
 }

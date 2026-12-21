@@ -285,5 +285,6 @@
  "v.status.onLoan": "kölcsönben",
  "v.status.resting": "pihentetve",
  "v.order.chronological": "időrendi",
- "v.order.thematic": "tematikus"
+ "v.order.thematic": "tematikus",
+ "ww.searchedAs": "Keresés így: „{term}”"
 }

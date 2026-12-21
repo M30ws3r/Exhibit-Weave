@@ -285,5 +285,6 @@
  "v.status.onLoan": "utlånad",
  "v.status.resting": "vilar",
  "v.order.chronological": "kronologisk",
- "v.order.thematic": "tematisk"
+ "v.order.thematic": "tematisk",
+ "ww.searchedAs": "Sökte på ”{term}”"
 }

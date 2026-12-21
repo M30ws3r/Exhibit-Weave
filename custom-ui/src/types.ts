@@ -109,6 +109,8 @@ export interface SourceResult {
   source: string;
   note?: string;
   attribution?: { text: string; href: string };
+  /** The keyword as sent to the source, when the server translated it into the source's language. */
+  searchedAs?: string;
   items: ExternalItem[];
 }
 

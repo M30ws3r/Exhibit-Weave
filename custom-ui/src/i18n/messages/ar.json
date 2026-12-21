@@ -285,5 +285,6 @@
  "v.status.onLoan": "معار",
  "v.status.resting": "في فترة راحة",
  "v.order.chronological": "زمني",
- "v.order.thematic": "موضوعي"
+ "v.order.thematic": "موضوعي",
+ "ww.searchedAs": "تم البحث باسم «{term}»"
 }

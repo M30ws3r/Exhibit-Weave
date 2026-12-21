@@ -285,5 +285,6 @@
  "v.status.onLoan": "împrumutat",
  "v.status.resting": "în repaus",
  "v.order.chronological": "cronologic",
- "v.order.thematic": "tematic"
+ "v.order.thematic": "tematic",
+ "ww.searchedAs": "Căutat ca „{term}”"
 }

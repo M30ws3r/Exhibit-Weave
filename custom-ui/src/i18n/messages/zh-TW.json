@@ -285,5 +285,6 @@
  "v.status.onLoan": "外借中",
  "v.status.resting": "休展中",
  "v.order.chronological": "按年代",
- "v.order.thematic": "按主題"
+ "v.order.thematic": "按主題",
+ "ww.searchedAs": "以「{term}」搜尋"
 }

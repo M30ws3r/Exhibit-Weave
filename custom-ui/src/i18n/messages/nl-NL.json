@@ -285,5 +285,6 @@
  "v.status.onLoan": "in bruikleen",
  "v.status.resting": "in rust",
  "v.order.chronological": "chronologisch",
- "v.order.thematic": "thematisch"
+ "v.order.thematic": "thematisch",
+ "ww.searchedAs": "Gezocht als ‘{term}’"
 }

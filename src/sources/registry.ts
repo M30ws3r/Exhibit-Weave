@@ -7,6 +7,7 @@ import { searchItaly } from './it-europeana';
 import { searchJapan } from './jp-tomuco';
 import { searchKorea } from './kr-cultureinfo';
 import { searchUnitedStates } from './us-artic';
+import { localizeKeyword, type SourceLang } from './keywords';
 
 /**
  * v0.2 source registry. Added as a new module so the v0.1 adapter file (exhibitions.ts) stays intact;
@@ -44,6 +45,8 @@ export interface SourceResultV2 {
   available: boolean;
   source: string;
   note?: string;
+  /** The keyword as sent to the source when it was translated into the source's language (e.g. "water lily" → "수련"). */
+  searchedAs?: string;
   /** Attribution the provider requires to be shown with its data (e.g. DDB "Powered by"). */
   attribution?: { text: string; href: string };
   items: ExternalItem[];
@@ -92,9 +95,24 @@ function addYears(iso: string, years: number): string {
   return `${Number(iso.slice(0, 4)) + years}${iso.slice(4)}`;
 }
 
+/** Language each live schedule source matches keywords in. */
+const SOURCE_LANG: Partial<Record<CountryV2, SourceLang>> = { US: 'en', FR: 'fr', KR: 'ko' };
+
 export async function searchSources(country: CountryV2, query: string, fetcher: Fetcher, today: string): Promise<SourceResultV2> {
   try {
-    return rankBySchedule(await searchRaw(country, query, fetcher, today), today);
+    const lang = SOURCE_LANG[country];
+    const loc = lang ? localizeKeyword(query, lang) : { term: query, changed: false };
+    let r = await searchRaw(country, loc.term, fetcher, today);
+    if (loc.changed) {
+      // The translated keyword found nothing: try the words as typed (titles sometimes keep a foreign name).
+      if (r.available && r.items.length === 0) {
+        const asTyped = await searchRaw(country, query, fetcher, today);
+        r = asTyped.items.length > 0 ? asTyped : { ...r, searchedAs: loc.term };
+      } else {
+        r = { ...r, searchedAs: loc.term };
+      }
+    }
+    return rankBySchedule(r, today);
   } catch (e) {
     // An outside service being down or changing its format is not an app error: say so plainly.
     console.warn('[ew] source failed', country, e instanceof Error ? e.name : 'unknown');

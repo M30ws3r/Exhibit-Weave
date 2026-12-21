@@ -285,5 +285,6 @@
  "v.status.onLoan": "wypożyczony",
  "v.status.resting": "w spoczynku",
  "v.order.chronological": "chronologiczny",
- "v.order.thematic": "tematyczny"
+ "v.order.thematic": "tematyczny",
+ "ww.searchedAs": "Wyszukano jako „{term}”"
 }

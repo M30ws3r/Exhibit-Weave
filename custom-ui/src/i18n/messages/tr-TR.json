@@ -285,5 +285,6 @@
  "v.status.onLoan": "ödünçte",
  "v.status.resting": "dinlenmede",
  "v.order.chronological": "kronolojik",
- "v.order.thematic": "tematik"
+ "v.order.thematic": "tematik",
+ "ww.searchedAs": "“{term}” olarak arandı"
 }

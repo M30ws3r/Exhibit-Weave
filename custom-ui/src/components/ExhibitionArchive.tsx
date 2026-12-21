@@ -226,6 +226,7 @@ export function ExhibitionArchive({ paused }: { paused: boolean }) {
           <div className="ew-resmeta">
             <span>{t('ww.results')} <b className="mono">{items.length}</b></span>
             <span>{t('ww.source')} · {res.source}</span>
+            {res.searchedAs && <span>{t('ww.searchedAs', { term: res.searchedAs })}</span>}
             <span className="ew-chip" data-s={res.kind === 'collections' ? 'collection' : 'upcoming'}>{resultLabel}</span>
             <span className="ew-chip" data-s="past">{t('ww.external')}</span>
             <Attribution a={res.attribution} />

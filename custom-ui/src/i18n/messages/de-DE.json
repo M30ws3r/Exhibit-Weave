@@ -285,5 +285,6 @@
  "v.status.onLoan": "verliehen",
  "v.status.resting": "in Ruhephase",
  "v.order.chronological": "chronologisch",
- "v.order.thematic": "thematisch"
+ "v.order.thematic": "thematisch",
+ "ww.searchedAs": "Gesucht als „{term}“"
 }

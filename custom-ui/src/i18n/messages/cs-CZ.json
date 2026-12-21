@@ -285,5 +285,6 @@
  "v.status.onLoan": "zapůjčeno",
  "v.status.resting": "v klidu",
  "v.order.chronological": "chronologické",
- "v.order.thematic": "tematické"
+ "v.order.thematic": "tematické",
+ "ww.searchedAs": "Hledáno jako „{term}“"
 }
