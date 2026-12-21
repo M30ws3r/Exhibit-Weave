@@ -19,10 +19,11 @@ https://github.com/user-attachments/assets/d285c4d5-00ba-4baa-a0f0-7c98e81827ef
 ### Try the sample without Jira
 
 1. Open the [live demo](https://m30ws3r.github.io/Exhibit-Weave/exhibitweave/demo.html) in your browser, or download [demo.html](docs/exhibitweave/demo.html) and open it offline.
-2. Choose **See the sample plan** to check the original run.
-3. Select **+ 2 weeks** and compare the proposed swaps. Try **+ 1 week** or **+ 4 weeks** to see how the plan changes.
+2. Choose **Open exhibition** to check the original run, or **Simulate a two-week extension**.
+3. In **Exposure Planner**, select **+14** and compare the proposed swaps. Try **+7**, **+28** or any number of days, and add late openings.
+4. Open **Exhibitions Worldwide** and **Ask ExhibitWeave** to see the other screens.
 
-The standalone demo contains four precomputed scenarios. It runs offline and makes no changes to Jira. The museum, collection and exhibition are fictional.
+The demo is the same screen as the Jira app, and it runs ExhibitWeave's planning engine in your browser. It makes no network requests and no changes to Jira. Jira task creation and the Rovo agent work only in the installed app, and Exhibitions Worldwide shows a dated snapshot of United States results. The museum, collection and exhibition are fictional.
 
 ### The decision in numbers
 

@@ -1,10 +1,10 @@
-// Inlines the built landing page (landing-build/) into one self-contained HTML file.
+// Inlines a built page (landing-build/ by default, or the folder given second) into one self-contained HTML file.
 // Runs with Node's built-in TypeScript support: node --experimental-strip-types scripts-inline-landing.ts
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dir = 'landing-build';
 const out: string = process.argv[2] ?? 'ExhibitWeave - access.html';
+const dir: string = process.argv[3] ?? 'landing-build';
 const mime: Record<string, string> = { webp: 'image/webp', woff2: 'font/woff2', woff: 'font/woff', svg: 'image/svg+xml', png: 'image/png' };
 const assets: string[] = readdirSync(join(dir, 'assets'));
 

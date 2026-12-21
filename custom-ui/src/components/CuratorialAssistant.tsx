@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { rovo } from '@forge/bridge';
 import banner from '../assets/gallery-960.webp';
 import { ArtisticBackground } from './ArtisticBackground';
+import { IS_DEMO } from '../mode';
 
 export const AGENT = { type: 'forge' as const, agentKey: 'exhibitweave-agent', agentName: 'ExhibitWeave' };
 
@@ -38,7 +39,10 @@ export function CuratorialAssistant({ paused }: { paused: boolean }) {
         </div>
       </div>
 
-      {enabled === false && (
+      {IS_DEMO && (
+        <div className="ew-notice" style={{ marginTop: 24 }}>This is the offline demo, so Rovo is not available here. Installed in Jira, each question below opens the ExhibitWeave agent in the Rovo side panel, where it runs the same forecast and answers with a table.</div>
+      )}
+      {!IS_DEMO && enabled === false && (
         <div className="ew-notice" style={{ marginTop: 24 }}>Rovo is not enabled on this site, so the ExhibitWeave agent cannot be opened from here. The Exposure Planner works without it.</div>
       )}
       {error && <div className="ew-notice" data-t="error" style={{ marginTop: 24 }}>Rovo could not be opened. Try again, or open Rovo from the Jira top bar and choose the ExhibitWeave agent.</div>}

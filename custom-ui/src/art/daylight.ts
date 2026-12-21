@@ -87,8 +87,8 @@ class DaylightClock {
 
 export const daylightClock = new DaylightClock();
 
-// Non-production builds only: a handle for scripted screenshots of each phase.
-if (import.meta.env.MODE !== 'production' && typeof window !== 'undefined') {
+// Preview builds only: a handle for scripted screenshots of each phase.
+if (import.meta.env.MODE === 'preview' && typeof window !== 'undefined') {
   (window as unknown as { __ewDaylight: unknown }).__ewDaylight = {
     seek: (s: number) => daylightClock.seek(s),
     pause: () => daylightClock.setPaused(true),

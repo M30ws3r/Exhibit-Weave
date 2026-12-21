@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { rovo } from '@forge/bridge';
 import { api, prefs } from './api';
 import { daylightClock } from './art/daylight';
+import { IS_DEMO } from './mode';
 import { CuratorialAssistant, openAssistant } from './components/CuratorialAssistant';
 import { ExhibitionArchive } from './components/ExhibitionArchive';
 import { ExposurePlanner } from './components/ExposurePlanner';
@@ -25,7 +26,8 @@ export function App() {
   useEffect(() => { daylightClock.setPaused(paused); }, [paused]);
 
   useEffect(() => {
-    rovo.isEnabled().then(setRovoOn).catch(() => setRovoOn(false));
+    if (IS_DEMO) setRovoOn(true); // the demo explains Rovo on the Ask tab
+    else rovo.isEnabled().then(setRovoOn).catch(() => setRovoOn(false));
     api.listExhibitions()
       .then((r) => (r.exhibitions[0] ? api.catalog(r.exhibitions[0].key) : undefined))
       .then(setHero)
@@ -43,6 +45,11 @@ export function App() {
 
   return (
     <div className="ew-app">
+      {IS_DEMO && (
+        <div className="ew-demo-ribbon" role="note">
+          Offline demo · fictional museum · the ExhibitWeave planning engine runs in your browser. Install the Forge app for Jira and Rovo.
+        </div>
+      )}
       <GalleryNavigation view={view} onChange={go} onHero={view === 'gallery'} motionPaused={paused} onToggleMotion={toggleMotion} />
       <main>
         {view === 'gallery' && (
@@ -55,7 +62,7 @@ export function App() {
             skipIntro={skipIntro}
             setSkipIntro={setSkipIntro}
             rovoEnabled={rovoOn}
-            onAsk={() => void openAssistant().catch(() => go('assistant'))}
+            onAsk={() => (IS_DEMO ? go('assistant') : void openAssistant().catch(() => go('assistant')))}
           />
         )}
         {view === 'planner' && <ExposurePlanner initialExtend={extend} paused={paused} />}

@@ -25,10 +25,11 @@ export function GalleryEmptyState({ title, children }: { title: string; children
 }
 
 export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () => void }) {
-  const ref = error instanceof ApiError ? error.ref : undefined;
+  const demo = error instanceof ApiError && error.code === 'DEMO';
+  const ref = error instanceof ApiError && !demo ? error.ref : undefined;
   const msg = error instanceof ApiError ? error.message : 'Something went wrong while contacting ExhibitWeave.';
   return (
-    <div className="ew-notice" data-t="error" role="alert" style={{ display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+    <div className="ew-notice" data-t={demo ? undefined : 'error'} role={demo ? 'status' : 'alert'} style={{ display: 'flex', gap: 16, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
       <span>{msg}{ref && <span className="mono muted"> · ref {ref}</span>}</span>
       {onRetry && <button className="ew-btn ew-btn--ghost" onClick={onRetry}>Try again</button>}
     </div>

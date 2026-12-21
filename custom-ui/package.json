@@ -7,7 +7,8 @@
     "build": "tsc --noEmit && vite build",
     "preview:build": "vite build --mode preview --outDir preview-build",
     "landing": "vite build --config landing.vite.config.ts",
-    "landing:single": "node --experimental-strip-types --no-warnings scripts-inline-landing.ts"
+    "landing:single": "node --experimental-strip-types --no-warnings scripts-inline-landing.ts",
+    "demo": "vite build --mode demo && node --experimental-strip-types --no-warnings scripts-inline-landing.ts ../docs/exhibitweave/demo.html demo-build"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",

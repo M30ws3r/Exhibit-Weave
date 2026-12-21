@@ -22,6 +22,7 @@
   "include": [
     "src",
     "preview",
+    "demo",
     "landing",
     "vite.config.ts",
     "landing.vite.config.ts"
