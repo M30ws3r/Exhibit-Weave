@@ -1,2 +1,11 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Build output and generated data. The app itself is React + TypeScript (custom-ui/src, src/);
+# these files are bundles of it, so they are kept out of GitHub language statistics.
+custom-ui/ExhibitWeave*access.html linguist-generated=true
+docs/exhibitweave/*.html linguist-generated=true
+custom-ui/preview/fixtures.json linguist-generated=true
+custom-ui/landing/sample-plan.json linguist-generated=true
+custom-ui/package-lock.json linguist-generated=true
+package-lock.json linguist-generated=true

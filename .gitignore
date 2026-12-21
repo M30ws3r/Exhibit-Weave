@@ -4,3 +4,6 @@ node_modules/
 *.log
 .forge/
 coverage/
+
+# Files kept locally but removed from the repo (delete by hand when no longer needed)
+_to_delete/
