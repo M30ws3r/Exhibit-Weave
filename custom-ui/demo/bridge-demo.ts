@@ -11,6 +11,7 @@ import { rankSubstitutes } from '../../src/core/narrative';
 import { runScenario } from '../../src/core/planner';
 import type { SpecialEvent } from '../../src/core/types';
 import { DEMO_AS_OF, demoExhibition, demoObjects, demoSegments, demoVenues } from '../../src/data/demo';
+import { localizeKeyword } from '../../src/sources/keywords';
 
 const objects = new Map(demoObjects.map((o) => [o.id, o]));
 const venues = new Map(demoVenues.map((v) => [v.id, v]));
@@ -73,7 +74,9 @@ const AIC = [
 ] as const;
 
 function searchWorld(country: unknown, query: unknown) {
-  const q = typeof query === 'string' ? query.trim().toLowerCase() : '';
+  // Same keyword handling as the live server: a word in any interface language becomes Chicago's English word.
+  const loc = localizeKeyword(typeof query === 'string' ? query : '', 'en');
+  const words = [loc.term, ...loc.also].map((w) => w.toLowerCase()).filter(Boolean);
   if (country !== 'US') {
     return {
       country, kind: country === 'JP' || country === 'IT' || country === 'DE' ? 'collections' : 'exhibitions', available: false,
@@ -81,12 +84,15 @@ function searchWorld(country: unknown, query: unknown) {
       note: 'Live lookups run inside Jira. This offline demo includes a snapshot of United States results only.',
     };
   }
-  const items = AIC.filter(([t]) => !q || t.toLowerCase().includes(q)).map(([title, venueName, start, end]) => ({
+  const items = AIC.filter(([t]) => words.length === 0 || words.some((w) => t.toLowerCase().includes(w))).map(([title, venueName, start, end]) => ({
     source: 'artic.edu', title, venue: venueName, start, end, status: start <= SNAPSHOT_DATE ? 'current' : 'upcoming', untrusted: true,
   }));
   return {
     country: 'US', kind: 'exhibitions', available: true, source: 'Art Institute of Chicago API (snapshot)', items,
-    note: `Offline demo: results captured from the live lookup on ${SNAPSHOT_DATE}. Inside Jira this search is live.`,
+    note: loc.dropped.length > 0
+      ? loc.term ? `Left out of the search (no match in this source's language): ${loc.dropped.join(' ')}` : `No word in this source's language for: ${loc.dropped.join(' ')}. Showing all current exhibitions.`
+      : `Offline demo: results captured from the live lookup on ${SNAPSHOT_DATE}. Inside Jira this search is live.`,
+    searchedAs: loc.changed && loc.term ? [loc.term, ...loc.also].join(' / ') : undefined,
   };
 }
 

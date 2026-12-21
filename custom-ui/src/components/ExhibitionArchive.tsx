@@ -3,7 +3,7 @@ import { rovo } from '@forge/bridge';
 import banner from '../assets/gallery-960.webp';
 import { api, openExternal, prefs } from '../api';
 import { backendText, useI18n, type I18n, type MessageKey } from '../i18n';
-import { sameLanguage, useDeviceTranslation } from '../i18n/dataTranslation';
+import { sameLanguage, translateKeyword, useDeviceTranslation } from '../i18n/dataTranslation';
 import { SOURCE_LANGUAGE } from '../i18n/locales';
 import { IS_DEMO } from '../mode';
 import { AGENT } from './CuratorialAssistant';
@@ -158,12 +158,26 @@ export function ExhibitionArchive({ paused }: { paused: boolean }) {
   const [rovoOn, setRovoOn] = useState(false);
   useEffect(() => { if (!IS_DEMO) rovo.isEnabled().then(setRovoOn).catch(() => setRovoOn(false)); }, []);
 
+  const [deviceQuery, setDeviceQuery] = useState<string>();
   const search = useCallback(async (c = country, query = q) => {
-    setLoading(true); setErr(null);
-    try { setRes(await api.searchWorld(c, query)); prefs.set('country', c); }
+    setLoading(true); setErr(null); setDeviceQuery(undefined);
+    try {
+      let r = await api.searchWorld(c, query);
+      // The server glossary knows art terms in every interface language. For any other word that found
+      // nothing (or could not be read by this source), translate the keyword on this device and try again.
+      const unreadable = /^(Left out of the search|No word in this source's language)/.test(r.note ?? '');
+      if (query.trim() && (r.items.length === 0 || unreadable)) {
+        const kw = await translateKeyword(query, SOURCE_LANGUAGE[c], locale.translator);
+        if (kw && kw !== query.trim()) {
+          const again = await api.searchWorld(c, kw);
+          if (again.items.length > 0 && !/^No word in this source's language/.test(again.note ?? '')) { r = again; setDeviceQuery(kw); }
+        }
+      }
+      setRes(r); prefs.set('country', c);
+    }
     catch (e) { setErr(e); }
     finally { setLoading(false); }
-  }, [country, q]);
+  }, [country, q, locale.translator]);
 
   const items = res?.items ?? [];
   const live = items.filter((i) => i.status === 'current' || i.status === 'upcoming');
@@ -227,6 +241,7 @@ export function ExhibitionArchive({ paused }: { paused: boolean }) {
             <span>{t('ww.results')} <b className="mono">{items.length}</b></span>
             <span>{t('ww.source')} · {res.source}</span>
             {res.searchedAs && <span>{t('ww.searchedAs', { term: res.searchedAs })}</span>}
+            {deviceQuery && !res.searchedAs && <span>{t('ww.deviceSearched', { term: deviceQuery })}</span>}
             <span className="ew-chip" data-s={res.kind === 'collections' ? 'collection' : 'upcoming'}>{resultLabel}</span>
             <span className="ew-chip" data-s="past">{t('ww.external')}</span>
             <Attribution a={res.attribution} />

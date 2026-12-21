@@ -286,5 +286,8 @@
  "v.status.resting": "lepäämässä",
  "v.order.chronological": "kronologinen",
  "v.order.thematic": "temaattinen",
- "ww.searchedAs": "Haettu muodossa ”{term}”"
+ "ww.searchedAs": "Haettu muodossa ”{term}”",
+ "ww.deviceSearched": "Käännetty tällä laitteella: ”{term}”",
+ "be.note.leftOut": "Jätetty pois hausta, ei vastinetta lähteen kielellä: {words}",
+ "be.note.noWord": "Sanalle ”{words}” ei ole vastinetta lähteen kielellä, joten kaikki käynnissä olevat näyttelyt näytetään."
 }

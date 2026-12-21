@@ -286,5 +286,8 @@
  "v.status.resting": "vilar",
  "v.order.chronological": "kronologisk",
  "v.order.thematic": "tematisk",
- "ww.searchedAs": "Sökte på ”{term}”"
+ "ww.searchedAs": "Sökte på ”{term}”",
+ "ww.deviceSearched": "Översatt på den här enheten: ”{term}”",
+ "be.note.leftOut": "Utelämnat ur sökningen, ingen motsvarighet på källans språk: {words}",
+ "be.note.noWord": "Inget ord för ”{words}” på källans språk, så alla pågående utställningar visas."
 }

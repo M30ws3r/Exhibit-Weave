@@ -286,5 +286,8 @@
  "v.status.resting": "resting",
  "v.order.chronological": "chronological",
  "v.order.thematic": "thematic",
- "ww.searchedAs": "Searched as “{term}”"
+ "ww.searchedAs": "Searched as “{term}”",
+ "ww.deviceSearched": "Translated on this device: “{term}”",
+ "be.note.leftOut": "Left out of the search, no match in this source's language: {words}",
+ "be.note.noWord": "No word for “{words}” in this source's language, so all current exhibitions are shown."
 }

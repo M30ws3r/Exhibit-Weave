@@ -69,7 +69,7 @@ Task creation runs as the signed-in user, so Jira applies that user's own permis
 
 ## Exhibitions Worldwide
 
-Search **current and upcoming exhibitions** in three countries that publish open, live schedule data, then switch between **Gallery** and **Table**. Type the keyword in any of the 27 interface languages: a built-in glossary of art terms sends each source its own word, so *water lily*, *Seerosen* or *睡蓮* finds 수련 exhibitions in Korea and *nymphéas* in Paris.
+Search **current and upcoming exhibitions** in three countries that publish open, live schedule data, then switch between **Gallery** and **Table**. Type the keyword in any of the 27 interface languages: a built-in glossary of art terms sends each source its own word, so *water lily*, *Seerosen* or *睡蓮* finds 수련 exhibitions in Korea and *nymphéas* in Paris, and Korean, Japanese, Chinese or Arabic searches reach Chicago and Paris in English and French. Words outside the glossary are translated on the device where the browser can (Chrome), and the Rovo agent translates the keyword itself. A word no source can read is left out, and the page says so instead of returning nothing.
 
 | Country | Source | Key |
 | :--- | :--- | :--- |
@@ -140,7 +140,7 @@ A compressed [28-second recording](docs/exhibitweave/a-day-in-light-28s.mp4) sho
 
 ```bash
 npm install && npm --prefix custom-ui install
-npm run check                      # type check and 40 unit tests
+npm run check                      # type check and 43 unit tests
 npm --prefix custom-ui run build   # Custom UI for the Jira page
 forge register                     # first time only, gives the app its own ID
 forge variables set --encrypt EW_KEK_v1 <base64 key>               # field encryption key

@@ -77,3 +77,33 @@ export function useDeviceTranslation(texts: string[], source: string | undefined
   const shown = useCallback((s: string) => (showOriginal ? s : map.get(s) ?? s), [map, showOriginal]);
   return { state, progress, translate, apply, via, shown, translated: map.size > 0, showOriginal, setShowOriginal };
 }
+
+/**
+ * A search keyword in the source's language, translated on this device (Translator API; language picked by
+ * the LanguageDetector API when present, else the interface language). Returns the keyword unchanged when
+ * the browser has no translator or the pair is not supported. Used only after the server's art-term
+ * glossary found nothing, so known terms keep their curated translation.
+ */
+export async function translateKeyword(text: string, target: string | undefined, uiLang: string): Promise<string> {
+  const q = text.trim();
+  const T = api();
+  if (!q || !target || !T) return q;
+  try {
+    let source = uiLang;
+    const LD = (globalThis as unknown as { LanguageDetector?: { create(): Promise<{ detect(s: string): Promise<Array<{ detectedLanguage: string; confidence: number }>>; destroy?: () => void }> } }).LanguageDetector;
+    if (LD) {
+      const d = await LD.create();
+      const best = (await d.detect(q))[0];
+      d.destroy?.();
+      if (best && best.confidence >= 0.5 && best.detectedLanguage !== 'und') source = best.detectedLanguage;
+    }
+    if (sameLanguage(source, target)) return q;
+    if ((await T.availability({ sourceLanguage: source, targetLanguage: target })) === 'unavailable') return q;
+    const tr = await T.create({ sourceLanguage: source, targetLanguage: target });
+    const out = (await tr.translate(q)).trim().slice(0, 80);
+    tr.destroy?.();
+    return out || q;
+  } catch {
+    return q;
+  }
+}

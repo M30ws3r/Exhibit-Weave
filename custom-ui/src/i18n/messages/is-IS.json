@@ -286,5 +286,8 @@
  "v.status.resting": "í hvíld",
  "v.order.chronological": "tímaröð",
  "v.order.thematic": "eftir þema",
- "ww.searchedAs": "Leitað sem „{term}“"
+ "ww.searchedAs": "Leitað sem „{term}“",
+ "ww.deviceSearched": "Þýtt í þessu tæki: „{term}“",
+ "be.note.leftOut": "Sleppt úr leit, engin samsvörun á tungumáli heimildarinnar: {words}",
+ "be.note.noWord": "Ekkert orð fyrir „{words}“ á tungumáli heimildarinnar, svo allar yfirstandandi sýningar eru sýndar."
 }

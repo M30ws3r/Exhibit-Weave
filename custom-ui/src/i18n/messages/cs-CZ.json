@@ -286,5 +286,8 @@
  "v.status.resting": "v klidu",
  "v.order.chronological": "chronologické",
  "v.order.thematic": "tematické",
- "ww.searchedAs": "Hledáno jako „{term}“"
+ "ww.searchedAs": "Hledáno jako „{term}“",
+ "ww.deviceSearched": "Přeloženo na tomto zařízení: „{term}“",
+ "be.note.leftOut": "Vynecháno z hledání, bez ekvivalentu v jazyce zdroje: {words}",
+ "be.note.noWord": "Pro „{words}“ není v jazyce zdroje žádné slovo, proto se zobrazují všechny aktuální výstavy."
 }

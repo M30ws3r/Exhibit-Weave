@@ -286,5 +286,8 @@
  "v.status.resting": "în repaus",
  "v.order.chronological": "cronologic",
  "v.order.thematic": "tematic",
- "ww.searchedAs": "Căutat ca „{term}”"
+ "ww.searchedAs": "Căutat ca „{term}”",
+ "ww.deviceSearched": "Tradus pe acest dispozitiv: „{term}”",
+ "be.note.leftOut": "Omis din căutare, fără echivalent în limba sursei: {words}",
+ "be.note.noWord": "Nu există cuvânt pentru „{words}” în limba sursei, așa că sunt afișate toate expozițiile curente."
 }

@@ -200,14 +200,14 @@ test('keywords: art terms map to each source language; unknown words stay as typ
   for (const q of ['water lily', 'waterlily', 'Water-Lilies', 'water lilies', 'Nymphéas']) {
     assert.equal(localizeKeyword(q, 'ko').term, '수련', q);
   }
-  assert.deepEqual(localizeKeyword('water lily', 'fr'), { term: 'nymphéas', changed: true });
-  assert.deepEqual(localizeKeyword('수련', 'en'), { term: 'water lily', changed: true });
+  assert.equal(localizeKeyword('water lily', 'fr').term, 'nymphéas');
+  assert.equal(localizeKeyword('수련', 'en').term, 'water lily');
   assert.equal(localizeKeyword('Monet water lilies', 'ko').term, '모네 수련');
   assert.equal(localizeKeyword('watercolor', 'ko').term, '수채화');
   assert.equal(localizeKeyword('반 고흐', 'en').term, 'van gogh');
-  assert.deepEqual(localizeKeyword('Hanbit', 'ko'), { term: 'Hanbit', changed: false });
-  assert.deepEqual(localizeKeyword('수련', 'ko'), { term: '수련', changed: false });
-  assert.deepEqual(localizeKeyword('', 'ko'), { term: '', changed: false });
+  assert.deepEqual(localizeKeyword('Hanbit', 'ko'), { term: 'Hanbit', changed: false, also: [], dropped: [] });
+  assert.deepEqual(localizeKeyword('수련', 'ko'), { term: '수련', changed: false, also: [], dropped: [] });
+  assert.deepEqual(localizeKeyword('', 'ko'), { term: '', changed: false, also: [], dropped: [] });
   // "water lily" in every interface language reaches the Korean source as 수련
   for (const q of ['Seerosen', 'nenúfares', 'ninfee', 'ninfeias', 'waterlelies', 'näckrosor', 'åkander', 'vannliljer', 'lumpeet',
     'lekníny', 'lekno', 'lilie wodne', 'tavirózsa', 'nuferi', 'vesiroosid', 'vatnalilja', 'nilüfer', 'кувшинки', '睡蓮', 'スイレン', '睡莲', 'زنابق الماء']) {
@@ -244,4 +244,55 @@ test('registry: an English keyword searches Korea in Korean, and falls back to t
   } finally {
     if (prev === undefined) delete process.env.EW_DATA_GO_KR_SERVICE_KEY; else process.env.EW_DATA_GO_KR_SERVICE_KEY = prev;
   }
+});
+
+test('registry: Korean 건축 searches Chicago for architecture and architect, merged without duplicates', async () => {
+  const { localizeKeyword } = await import('../src/sources/keywords');
+  assert.deepEqual(localizeKeyword('건축', 'en'), { term: 'architecture', changed: true, also: ['architect', 'architectural'], dropped: [] });
+  const aic = (titles: string[]) => JSON.stringify({ data: titles.map((t, i) => ({ id: i, title: t, aic_start_at: '2026-11-01T00:00:00-06:00', aic_end_at: '2027-03-01T00:00:00-06:00' })) });
+  const calls: Call[] = [];
+  const r = await searchSources('US', '건축', fake([
+    { body: aic(['Chicago Architecture Now']) },
+    { body: aic(['The Architect’s Desk', 'Chicago Architecture Now']) },
+    { body: aic(['Chicago Architecture Now']) },
+  ], calls), '2026-12-22');
+  const qs = calls.map((c) => { const u = new URL(c.url); return u.searchParams.get('q') ?? JSON.parse(u.searchParams.get('params') ?? '{}').q; });
+  assert.deepEqual(qs, ['architecture', 'architect', 'architectural']);
+  assert.deepEqual(r.items.map((i) => i.title).sort(), ['Chicago Architecture Now', 'The Architect’s Desk']);
+  assert.equal(r.searchedAs, 'architecture / architect / architectural');
+});
+
+test('keywords: Chicago and Paris understand Korean, Japanese, Chinese and Arabic searches', async () => {
+  const { localizeKeyword } = await import('../src/sources/keywords');
+  const cases: Array<[string, string, string]> = [
+    ['수련', 'water lily', 'nymphéas'], ['睡蓮', 'water lily', 'nymphéas'], ['睡莲', 'water lily', 'nymphéas'],
+    ['زنابق الماء', 'water lily', 'nymphéas'], ['건축', 'architecture', 'architecture'], ['建築', 'architecture', 'architecture'],
+    ['建筑', 'architecture', 'architecture'], ['عمارة', 'architecture', 'architecture'], ['水彩画', 'watercolour', 'aquarelle'],
+    ['사진', 'photography', 'photographie'], ['写真', 'photography', 'photographie'], ['攝影', 'photography', 'photographie'],
+    ['تصوير', 'photography', 'photographie'], ['モネ', 'monet', 'monet'], ['莫奈', 'monet', 'monet'], ['مونيه', 'monet', 'monet'],
+  ];
+  for (const [q, en, fr] of cases) {
+    assert.equal(localizeKeyword(q, 'en').term, en, `${q} → en`);
+    assert.equal(localizeKeyword(q, 'fr').term, fr, `${q} → fr`);
+  }
+  // typed without spaces
+  assert.equal(localizeKeyword('莫奈睡莲', 'en').term, 'monet water lily');
+  assert.equal(localizeKeyword('モネの睡蓮', 'en').term, 'monet water lily');
+  assert.equal(localizeKeyword('모네수련', 'fr').term, 'monet nymphéas');
+  // unknown words in a script the source cannot read are left out, not sent
+  assert.deepEqual(localizeKeyword('모네 특별전', 'en'), { term: 'monet', changed: true, also: [], dropped: ['특별전'] });
+  assert.deepEqual(localizeKeyword('特別展', 'fr'), { term: '', changed: true, also: [], dropped: ['特別展'] });
+  // unknown Latin words still reach Chicago; Hangul and Latin both reach Korea
+  assert.equal(localizeKeyword('Monet Hokusai', 'en').term, 'monet Hokusai');
+  assert.equal(localizeKeyword('BTS 사진', 'ko').term, 'BTS 사진');
+});
+
+test('registry: a query with no readable word lists all current exhibitions and says why', async () => {
+  const aic = JSON.stringify({ data: [{ id: 1, title: 'Current Show', aic_start_at: '2026-11-01T00:00:00-06:00', aic_end_at: '2027-03-01T00:00:00-06:00' }] });
+  const calls: Call[] = [];
+  const r = await searchSources('US', '特別展', fake([{ body: aic }], calls), '2026-12-22');
+  const u = new URL(calls[0]!.url);
+  assert.equal(u.searchParams.get('q') ?? JSON.parse(u.searchParams.get('params') ?? '{}').q, undefined);
+  assert.equal(r.items.length, 1);
+  assert.match(r.note ?? '', /特別展/);
 });

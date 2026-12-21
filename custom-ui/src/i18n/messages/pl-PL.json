@@ -286,5 +286,8 @@
  "v.status.resting": "w spoczynku",
  "v.order.chronological": "chronologiczny",
  "v.order.thematic": "tematyczny",
- "ww.searchedAs": "Wyszukano jako „{term}”"
+ "ww.searchedAs": "Wyszukano jako „{term}”",
+ "ww.deviceSearched": "Przetłumaczono na tym urządzeniu: „{term}”",
+ "be.note.leftOut": "Pominięto w wyszukiwaniu, brak odpowiednika w języku tego źródła: {words}",
+ "be.note.noWord": "Brak słowa dla „{words}” w języku tego źródła, więc pokazano wszystkie bieżące wystawy."
 }

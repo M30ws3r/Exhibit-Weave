@@ -286,5 +286,8 @@
  "v.status.resting": "puhkab",
  "v.order.chronological": "kronoloogiline",
  "v.order.thematic": "temaatiline",
- "ww.searchedAs": "Otsiti kujul „{term}”"
+ "ww.searchedAs": "Otsiti kujul „{term}”",
+ "ww.deviceSearched": "Tõlgitud selles seadmes: „{term}”",
+ "be.note.leftOut": "Otsingust välja jäetud, allika keeles vaste puudub: {words}",
+ "be.note.noWord": "Sõnale „{words}” pole allika keeles vastet, seega kuvatakse kõik käimasolevad näitused."
 }

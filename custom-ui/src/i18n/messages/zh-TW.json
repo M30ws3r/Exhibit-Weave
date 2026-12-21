@@ -286,5 +286,8 @@
  "v.status.resting": "休展中",
  "v.order.chronological": "按年代",
  "v.order.thematic": "按主題",
- "ww.searchedAs": "以「{term}」搜尋"
+ "ww.searchedAs": "以「{term}」搜尋",
+ "ww.deviceSearched": "已在本裝置上翻譯後搜尋：「{term}」",
+ "be.note.leftOut": "在該來源的語言中無對應詞，已從搜尋中略去：{words}",
+ "be.note.noWord": "「{words}」在該來源的語言中沒有對應詞，因此顯示所有目前展覽。"
 }

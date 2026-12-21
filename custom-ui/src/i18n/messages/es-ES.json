@@ -286,5 +286,8 @@
  "v.status.resting": "en reposo",
  "v.order.chronological": "cronológico",
  "v.order.thematic": "temático",
- "ww.searchedAs": "Buscado como «{term}»"
+ "ww.searchedAs": "Buscado como «{term}»",
+ "ww.deviceSearched": "Traducido en este dispositivo: «{term}»",
+ "be.note.leftOut": "Se omitió de la búsqueda, sin equivalente en el idioma de esta fuente: {words}",
+ "be.note.noWord": "No hay palabra para «{words}» en el idioma de esta fuente, así que se muestran todas las exposiciones actuales."
 }

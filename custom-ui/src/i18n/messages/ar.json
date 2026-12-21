@@ -286,5 +286,8 @@
  "v.status.resting": "في فترة راحة",
  "v.order.chronological": "زمني",
  "v.order.thematic": "موضوعي",
- "ww.searchedAs": "تم البحث باسم «{term}»"
+ "ww.searchedAs": "تم البحث باسم «{term}»",
+ "ww.deviceSearched": "تُرجمت على هذا الجهاز: «{term}»",
+ "be.note.leftOut": "حُذفت من البحث لعدم وجود مقابل في لغة هذا المصدر: {words}",
+ "be.note.noWord": "لا توجد كلمة مقابلة لـ«{words}» في لغة هذا المصدر، لذا تُعرض كل المعارض الجارية."
 }

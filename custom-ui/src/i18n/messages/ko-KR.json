@@ -286,5 +286,8 @@
  "v.status.resting": "휴식 중",
  "v.order.chronological": "연대순",
  "v.order.thematic": "주제별",
- "ww.searchedAs": "“{term}”(으)로 검색함"
+ "ww.searchedAs": "“{term}”(으)로 검색함",
+ "ww.deviceSearched": "이 기기에서 번역해 검색함: “{term}”",
+ "be.note.leftOut": "출처 언어에 맞는 말이 없어 검색에서 뺐습니다: {words}",
+ "be.note.noWord": "“{words}”에 해당하는 출처 언어 단어가 없어 현재 전시를 모두 보여 줍니다."
 }

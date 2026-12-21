@@ -286,5 +286,8 @@
  "v.status.resting": "на отдыхе",
  "v.order.chronological": "хронологический",
  "v.order.thematic": "тематический",
- "ww.searchedAs": "Искали как «{term}»"
+ "ww.searchedAs": "Искали как «{term}»",
+ "ww.deviceSearched": "Переведено на этом устройстве: «{term}»",
+ "be.note.leftOut": "Исключено из поиска — нет соответствия в языке источника: {words}",
+ "be.note.noWord": "Для «{words}» нет слова в языке источника, поэтому показаны все текущие выставки."
 }

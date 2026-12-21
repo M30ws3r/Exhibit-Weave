@@ -286,5 +286,8 @@
  "v.status.resting": "dinlenmede",
  "v.order.chronological": "kronolojik",
  "v.order.thematic": "tematik",
- "ww.searchedAs": "“{term}” olarak arandı"
+ "ww.searchedAs": "“{term}” olarak arandı",
+ "ww.deviceSearched": "Bu cihazda çevrildi: “{term}”",
+ "be.note.leftOut": "Aramadan çıkarıldı, bu kaynağın dilinde karşılığı yok: {words}",
+ "be.note.noWord": "“{words}” için bu kaynağın dilinde bir kelime yok; bu yüzden tüm güncel sergiler gösteriliyor."
 }

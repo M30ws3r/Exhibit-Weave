@@ -286,5 +286,8 @@
  "v.status.resting": "休養中",
  "v.order.chronological": "年代順",
  "v.order.thematic": "テーマ別",
- "ww.searchedAs": "「{term}」で検索"
+ "ww.searchedAs": "「{term}」で検索",
+ "ww.deviceSearched": "この端末で翻訳して検索：「{term}」",
+ "be.note.leftOut": "この出典の言語に該当がないため検索から除外：{words}",
+ "be.note.noWord": "「{words}」に当たる出典の言語の語がないため、開催中の展覧会をすべて表示しています。"
 }

@@ -101,18 +101,36 @@ const SOURCE_LANG: Partial<Record<CountryV2, SourceLang>> = { US: 'en', FR: 'fr'
 export async function searchSources(country: CountryV2, query: string, fetcher: Fetcher, today: string): Promise<SourceResultV2> {
   try {
     const lang = SOURCE_LANG[country];
-    const loc = lang ? localizeKeyword(query, lang) : { term: query, changed: false };
+    const loc = lang ? localizeKeyword(query, lang) : { term: query, changed: false, also: [] as string[], dropped: [] as string[] };
     let r = await searchRaw(country, loc.term, fetcher, today);
-    if (loc.changed) {
-      // The translated keyword found nothing: try the words as typed (titles sometimes keep a foreign name).
-      if (r.available && r.items.length === 0) {
-        const asTyped = await searchRaw(country, query, fetcher, today);
-        r = asTyped.items.length > 0 ? asTyped : { ...r, searchedAs: loc.term };
-      } else {
-        r = { ...r, searchedAs: loc.term };
+    // Related forms (architecture → architect): searched too, results merged without duplicates.
+    if (r.available && loc.also.length > 0) {
+      const seen = new Set(r.items.map((it) => `${it.title}|${it.start ?? ''}`));
+      for (const word of loc.also) {
+        const more = await searchRaw(country, word, fetcher, today).catch(() => undefined);
+        for (const it of more?.items ?? []) {
+          const k = `${it.title}|${it.start ?? ''}`;
+          if (!seen.has(k)) { seen.add(k); r.items.push(it); }
+        }
       }
     }
-    return rankBySchedule(r, today);
+    if (loc.changed && loc.term) {
+      // The translated keyword found nothing: try the words as typed (titles sometimes keep a foreign name).
+      if (r.available && r.items.length === 0 && loc.dropped.length === 0) {
+        const asTyped = await searchRaw(country, query, fetcher, today);
+        r = asTyped.items.length > 0 ? asTyped : { ...r, searchedAs: [loc.term, ...loc.also].join(' / ') };
+      } else {
+        r = { ...r, searchedAs: [loc.term, ...loc.also].join(' / ') };
+      }
+    }
+    if (loc.dropped.length > 0 && r.available) {
+      // Words this source cannot read were left out; say which, so an unfiltered list is not mistaken for a match.
+      const words = loc.dropped.join(' ');
+      r = { ...r, note: loc.term ? `Left out of the search (no match in this source's language): ${words}` : `No word in this source's language for: ${words}. Showing all current exhibitions.` };
+    }
+    const ranked = rankBySchedule(r, today);
+    // rankBySchedule may replace the note when nothing is live; keep ours, it explains the list.
+    return loc.dropped.length > 0 && r.note ? { ...ranked, note: r.note } : ranked;
   } catch (e) {
     // An outside service being down or changing its format is not an app error: say so plainly.
     console.warn('[ew] source failed', country, e instanceof Error ? e.name : 'unknown');

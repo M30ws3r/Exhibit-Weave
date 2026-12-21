@@ -166,7 +166,7 @@ modules:
           title: Keyword
           type: string
           required: false
-          description: Optional keyword.
+          description: Optional keyword. Write it in the source's language (English for US, French for FR, Korean for KR), translating the user's words first, e.g. user asks in Japanese about 睡蓮 → query "water lily" for US. Common art terms in other languages are also mapped by the app.
 
   jira:globalPage:
     - key: exhibitweave-page

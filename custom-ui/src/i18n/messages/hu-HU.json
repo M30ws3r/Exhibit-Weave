@@ -286,5 +286,8 @@
  "v.status.resting": "pihentetve",
  "v.order.chronological": "időrendi",
  "v.order.thematic": "tematikus",
- "ww.searchedAs": "Keresés így: „{term}”"
+ "ww.searchedAs": "Keresés így: „{term}”",
+ "ww.deviceSearched": "Ezen az eszközön fordítva: „{term}”",
+ "be.note.leftOut": "Kihagyva a keresésből, nincs megfelelője a forrás nyelvén: {words}",
+ "be.note.noWord": "A(z) „{words}” kifejezésnek nincs megfelelője a forrás nyelvén, ezért minden jelenlegi kiállítás látható."
 }

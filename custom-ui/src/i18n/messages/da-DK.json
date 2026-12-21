@@ -286,5 +286,8 @@
  "v.status.resting": "hviler",
  "v.order.chronological": "kronologisk",
  "v.order.thematic": "tematisk",
- "ww.searchedAs": "Søgt som »{term}«"
+ "ww.searchedAs": "Søgt som »{term}«",
+ "ww.deviceSearched": "Oversat på denne enhed: »{term}«",
+ "be.note.leftOut": "Udeladt af søgningen, intet tilsvarende på kildens sprog: {words}",
+ "be.note.noWord": "Intet ord for »{words}« på kildens sprog, så alle aktuelle udstillinger vises."
 }

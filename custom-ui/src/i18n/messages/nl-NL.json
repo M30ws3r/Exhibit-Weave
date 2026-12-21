@@ -286,5 +286,8 @@
  "v.status.resting": "in rust",
  "v.order.chronological": "chronologisch",
  "v.order.thematic": "thematisch",
- "ww.searchedAs": "Gezocht als ‘{term}’"
+ "ww.searchedAs": "Gezocht als ‘{term}’",
+ "ww.deviceSearched": "Vertaald op dit apparaat: ‘{term}’",
+ "be.note.leftOut": "Uit de zoekopdracht gelaten, geen equivalent in de taal van deze bron: {words}",
+ "be.note.noWord": "Geen woord voor ‘{words}’ in de taal van deze bron, dus alle lopende tentoonstellingen worden getoond."
 }
