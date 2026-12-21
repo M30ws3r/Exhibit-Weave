@@ -93,8 +93,23 @@ function addYears(iso: string, years: number): string {
 }
 
 export async function searchSources(country: CountryV2, query: string, fetcher: Fetcher, today: string): Promise<SourceResultV2> {
-  return rankBySchedule(await searchRaw(country, query, fetcher, today), today);
+  try {
+    return rankBySchedule(await searchRaw(country, query, fetcher, today), today);
+  } catch (e) {
+    // An outside service being down or changing its format is not an app error: say so plainly.
+    console.warn('[ew] source failed', country, e instanceof Error ? e.name : 'unknown');
+    return {
+      country, kind: COLLECTION_COUNTRIES.has(country) ? 'collections' : 'exhibitions', available: false, source: SOURCE_LABEL[country], items: [],
+      note: 'This open-data service did not respond just now. Try again in a moment.',
+    };
+  }
 }
+
+const COLLECTION_COUNTRIES = new Set<CountryV2>(['JP', 'IT', 'DE']);
+const SOURCE_LABEL: Record<CountryV2, string> = {
+  US: 'Art Institute of Chicago API', FR: 'Paris Open Data', KR: '한국문화정보원 한눈에보는문화정보', JP: 'Tokyo Museum Collection (ToMuCo) API',
+  IT: 'Europeana API', DE: 'Deutsche Digitale Bibliothek API v2', CN: 'not connected',
+};
 
 async function searchRaw(country: CountryV2, query: string, fetcher: Fetcher, today: string): Promise<SourceResultV2> {
   switch (country) {

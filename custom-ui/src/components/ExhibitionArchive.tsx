@@ -13,7 +13,13 @@ const COUNTRIES: Array<[CountryCode, string, string]> = [
   ['JP', 'Japan', 'Tokyo · collections'],
   ['IT', 'Italy', 'collections'],
   ['DE', 'Germany', 'collections'],
-  ['CN', 'China', 'not connected'],
+  ['CN', 'China', 'trade fairs only'],
+];
+/** Grouped by what each open-data source actually lists, so collection works are never read as live shows. */
+const GROUPS: Array<[string, CountryCode[]]> = [
+  ['Live exhibition schedules', ['US', 'FR', 'KR']],
+  ['Loan candidates · collection works', ['JP', 'IT', 'DE']],
+  ['No open source', ['CN']],
 ];
 const COUNTRY_NAME = Object.fromEntries(COUNTRIES.map(([c, n]) => [c, n])) as Record<CountryCode, string>;
 const DDB_LOGO = 'https://www.deutsche-digitale-bibliothek.de/assets/ddb-logo-lg-09861113a626a68e170a03d1cba40d51.svg';
@@ -89,11 +95,18 @@ export function ExhibitionArchive({ paused }: { paused: boolean }) {
       </div>
 
       <form className="ew-filters" onSubmit={(e) => { e.preventDefault(); void search(); }}>
-        <div className="ew-countries" role="group" aria-label="Country">
-          {COUNTRIES.map(([c, name, hint]) => (
-            <button type="button" key={c} className="ew-country" aria-pressed={country === c} onClick={() => { setCountry(c); setRes(undefined); }}>
-              {name} <small>{hint}</small>
-            </button>
+        <div className="ew-country-groups">
+          {GROUPS.map(([label, codes]) => (
+            <div key={label} className="ew-country-group">
+              <span className="caps muted">{label}</span>
+              <div className="ew-countries" role="group" aria-label={label}>
+                {COUNTRIES.filter(([c]) => codes.includes(c)).map(([c, name, hint]) => (
+                  <button type="button" key={c} className="ew-country" aria-pressed={country === c} onClick={() => { setCountry(c); setRes(undefined); }}>
+                    {name} <small>{hint}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
         <div className="ew-search">

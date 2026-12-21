@@ -102,8 +102,8 @@ test('JP: ToMuCo JSON-LD, single object or array, English name preferred', async
   assert.equal(many.items.length, 2);
   const calls: Call[] = [];
   const dflt = await searchJapan(fake([{ body: one }], calls), '');
-  assert.equal(new URL(calls[0]!.url).searchParams.get('keyword'), '水彩');
-  assert.match(dflt.note!, /水彩/);
+  assert.equal(calls.length, 0);
+  assert.match(dflt.note!, /loan candidates/);
 });
 
 test('IT: Europeana with key in header, falls back to wskey on 401', async () => {
@@ -115,6 +115,15 @@ test('IT: Europeana with key in header, falls back to wskey on 401', async () =>
   assert.equal(new URL(calls[1]!.url).searchParams.get('wskey'), 'abc');
   assert.equal(new URL(calls[1]!.url).searchParams.get('qf'), 'COUNTRY:italy');
   assert.equal(r.items[0]!.title, 'Veduta di Venezia');
+});
+
+test('registry: a source that fails or returns garbage is reported unavailable, not as an error', async () => {
+  const r = await searchSources('JP', '水彩', fake([{ body: '<html>maintenance</html>' }]), '2026-12-21');
+  assert.equal(r.available, false);
+  assert.equal(r.kind, 'collections');
+  assert.match(r.note!, /did not respond/);
+  const down = await searchSources('FR', '', fake([{ status: 503, body: '' }]), '2026-12-21');
+  assert.equal(down.available, false);
 });
 
 test('registry: CN is explicit about why nothing is connected; input schema accepts CN', async () => {
@@ -147,9 +156,9 @@ test('DE: DDB v2 museum search, Solr syntax stripped, attribution attached, item
   assert.equal(r.items[0]!.url, 'https://www.deutsche-digitale-bibliothek.de/item/ABCDEFGHIJKLMNOPQRSTUVWXYZ234567');
   const emptyCalls: Call[] = [];
   const empty = await searchGermany(fake([{ body }], emptyCalls), '');
-  assert.equal(new URL(emptyCalls[0]!.url).searchParams.get('q'), 'Aquarell');
-  assert.equal(empty.items.length, 1);
-  assert.match(empty.note!, /Aquarell/);
+  assert.equal(emptyCalls.length, 0);
+  assert.equal(empty.items.length, 0);
+  assert.match(empty.note!, /loan candidates/);
 });
 
 test('registry: exhibition schedules ranked current → upcoming → past, with a note when nothing is live', async () => {

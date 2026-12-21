@@ -226,6 +226,9 @@ img { max-width: 100%; display: block; }
 /* Worldwide archive */
 .ew-filters { display: grid; gap: 16px; margin-top: 28px; }
 .ew-countries { display: flex; flex-wrap: wrap; gap: 6px; }
+.ew-country-groups { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+.ew-country-group { display: grid; gap: 6px; }
+.ew-country-group > .caps { font-size: 10px; }
 .ew-country { border: 1px solid var(--ew-rule-strong); background: var(--ew-white); padding: 7px 12px; font: 500 var(--ew-t-sm) var(--ew-sans); border-radius: var(--ew-radius); display: inline-flex; gap: 8px; align-items: baseline; }
 .ew-country small { font: 500 10px var(--ew-mono); color: var(--ew-ink-3); }
 .ew-country[aria-pressed='true'] { background: var(--ew-ink); color: var(--ew-white); border-color: var(--ew-ink); }
