@@ -6,7 +6,7 @@ https://github.com/user-attachments/assets/bae53ce6-9ebe-455f-8d30-7d751ea4cf02
 
 # ExhibitWeave
 
-*Protect the collection without losing the story.*
+*Recording the stories of art, weaving the stories to come.*
 
 ExhibitWeave is an **Atlassian Forge app for Jira and Rovo** that helps museum teams plan exhibition changes. It checks each object's light exposure, identifies when it should come off display, and suggests a replacement that can tell the same part of the story.
 

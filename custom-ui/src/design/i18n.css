@@ -42,3 +42,6 @@
   .ew-lang__btn > span { display: none; }
   .ew-lang__btn { padding: 0 8px 0 6px; }
 }
+
+/* Korean wraps between words, never inside one. */
+:lang(ko) { word-break: keep-all; }
