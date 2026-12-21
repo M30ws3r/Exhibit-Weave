@@ -1,7 +1,6 @@
 import React from 'react';
+import { useI18n } from '../i18n';
 import type { Forecast } from '../types';
-
-const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 
 /**
  * Light Budget Spectrum — exposure-budget accounting, not a spectral measurement.
@@ -14,6 +13,7 @@ const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
  * The axis extends past 100 % so an overrun is never clipped.
  */
 export function LightBudgetSpectrum({ forecast, limit, windowDays, compact = false }: { forecast: Forecast; limit: number; windowDays: number; compact?: boolean }) {
+  const { t, fmt } = useI18n();
   const used = Math.max(0, limit - forecast.remainingLuxHours);
   const planned = forecast.plannedLuxHours;
   const peak = forecast.peakUtilisation * limit;
@@ -27,21 +27,21 @@ export function LightBudgetSpectrum({ forecast, limit, windowDays, compact = fal
       <div
         className="ew-lbs__track"
         role="img"
-        aria-label={`Used ${fmt(used)}, planned ${fmt(planned)}, limit ${fmt(limit)} lux-hours; peak ${Math.round(forecast.peakUtilisation * 100)}% of budget${over ? `, ${fmt(over)} over` : ''}.`}
+        aria-label={t('lbs.aria', { used: fmt(used), planned: fmt(planned), limit: fmt(limit), peak: Math.round(forecast.peakUtilisation * 100) }) + (over ? ` ${t('lbs.overAria', { over: fmt(over) })}` : '')}
       >
         <span className="ew-lbs__used" style={{ width: pct(used) }} />
         <span className="ew-lbs__planned" style={{ left: pct(used), width: pct(planWidth) }} />
         {over > 0 && <span className="ew-lbs__over" style={{ left: pct(limit), width: pct(over) }} />}
-        <span className="ew-lbs__caution" style={{ left: pct(limit * 0.9) }} title="Caution line (10% safety margin)" />
-        <span className="ew-lbs__limit" style={{ left: pct(limit) }} title="Budget limit" />
+        <span className="ew-lbs__caution" style={{ left: pct(limit * 0.9) }} title={t('lbs.caution')} />
+        <span className="ew-lbs__limit" style={{ left: pct(limit) }} title={t('lbs.limitTitle')} />
       </div>
       <figcaption className="ew-lbs__legend">
-        <span className="k-used">used {fmt(used)}</span>
-        <span className="k-plan">planned {fmt(planned)}</span>
-        <span className="k-limit">limit {fmt(limit)}</span>
-        {over > 0 ? <span className="k-over" style={{ color: 'var(--ew-critical)' }}>+{fmt(over)} over at peak</span> : <span>peak {Math.round(forecast.peakUtilisation * 100)}%</span>}
+        <span className="k-used">{t('lbs.used', { n: fmt(used) })}</span>
+        <span className="k-plan">{t('lbs.planned', { n: fmt(planned) })}</span>
+        <span className="k-limit">{t('lbs.limit', { n: fmt(limit) })}</span>
+        {over > 0 ? <span className="k-over" style={{ color: 'var(--ew-critical)' }}>{t('lbs.overPeak', { n: fmt(over) })}</span> : <span>{t('lbs.peak', { pct: Math.round(forecast.peakUtilisation * 100) })}</span>}
       </figcaption>
-      {!compact && <span className="ew-lbs__note">Effective lx·h in a {windowDays}-day rolling window · budget accounting, not a spectral reading.</span>}
+      {!compact && <span className="ew-lbs__note">{t('lbs.note', { days: windowDays })}</span>}
     </figure>
   );
 }

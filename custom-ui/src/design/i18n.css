@@ -1,0 +1,44 @@
+/* Language menu, translation bars and right-to-left (Arabic) adjustments. */
+
+/* Sits immediately before the Gallery tab: the menu takes the auto margin the tabs used to have. */
+.ew-lang { position: relative; margin-inline-start: auto; }
+.ew-nav__tabs { margin-left: 0; }
+.ew-lang__btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 6px; border-radius: 18px; border: 1px solid #e8d7ae66; background: #10243566; color: var(--ew-champagne); font: 500 var(--ew-t-sm) var(--ew-sans); white-space: nowrap; }
+.ew-lang__btn:hover { background: #ffffff1a; color: var(--ew-white); }
+.ew-lang__btn:focus-visible { outline: 2px solid var(--ew-amber); outline-offset: 2px; }
+.ew-flag { display: inline-grid; place-items: center; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px #00000026; background: var(--ew-paper); }
+.ew-flag--glyph { background: var(--ew-champagne); color: var(--ew-midnight); font-family: system-ui, sans-serif; font-weight: 600; line-height: 1; }
+.ew-lang__list { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 40; width: 248px; max-height: min(420px, 70vh); overflow-y: auto; margin: 0; padding: 6px; list-style: none; background: var(--ew-white); color: var(--ew-ink); border: 1px solid var(--ew-rule-strong); border-radius: 10px; box-shadow: 0 18px 40px #0a152040; }
+.ew-lang__list:focus { outline: none; }
+.ew-lang__list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; font: 400 var(--ew-t-base)/1.2 var(--ew-sans); cursor: pointer; }
+.ew-lang__list li[data-active='true'] { background: #3155a414; }
+.ew-lang__list li[aria-selected='true'] { font-weight: 600; }
+.ew-lang__list li > span:not(.ew-flag) { flex: 1; }
+.ew-lang__list li svg { color: var(--ew-ultramarine); }
+
+/* Live-data language notice + translation actions */
+.ew-transbar { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.ew-transbar__actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ew-gemini { flex-basis: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 6px; }
+.ew-gemini__row { display: flex; gap: 10px; flex-wrap: wrap; }
+.ew-gemini__row .ew-input { flex: 1 1 260px; }
+
+/* Right-to-left: mirror direction arrows and the hero/banner shading, keep charts and numbers left-to-right. */
+[dir='rtl'] .ew-arrow { display: inline-block; transform: scaleX(-1); }
+[dir='rtl'] .ew-hero__shade { transform: scaleX(-1); }
+[dir='rtl'] .ew-lbs__track { direction: ltr; }
+[dir='rtl'] .mono, [dir='rtl'] .num { unicode-bidi: isolate; }
+[dir='rtl'] .ew-notice { border-left: 0; border-right: 3px solid var(--ew-info); }
+[dir='rtl'] .ew-notice[data-t='error'] { border-right-color: var(--ew-critical); }
+[dir='rtl'] .ew-notice[data-t='ok'] { border-right-color: var(--ew-safe); }
+[dir='rtl'] .ew-compare__col + .ew-compare__col { border-left: 0; border-right: 1px solid var(--ew-rule-strong); }
+
+/* Scripts without a bundled face: serif headings fall back to each system's own serif / Arabic face. */
+:lang(ja), :lang(ko), :lang(zh-CN), :lang(zh-TW), :lang(ar) { --ew-serif: 'Noto Serif', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK KR', 'Noto Serif KR', 'Songti SC', 'PMingLiU', 'Amiri', 'Times New Roman', serif; }
+:lang(ar) { --ew-sans: 'Segoe UI', 'Noto Sans Arabic', Tahoma, system-ui, sans-serif; }
+:lang(ar) .caps, :lang(ja) .caps, :lang(ko) .caps, :lang(zh-CN) .caps, :lang(zh-TW) .caps { letter-spacing: 0; }
+
+@media (max-width: 760px) {
+  .ew-lang__btn > span { display: none; }
+  .ew-lang__btn { padding: 0 8px 0 6px; }
+}

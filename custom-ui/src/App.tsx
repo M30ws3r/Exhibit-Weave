@@ -3,6 +3,7 @@ import { rovo } from '@forge/bridge';
 import { api, prefs } from './api';
 import { daylightClock } from './art/daylight';
 import { IS_DEMO } from './mode';
+import { useI18n } from './i18n';
 import { CuratorialAssistant, openAssistant } from './components/CuratorialAssistant';
 import { ExhibitionArchive } from './components/ExhibitionArchive';
 import { ExposurePlanner } from './components/ExposurePlanner';
@@ -13,6 +14,7 @@ import type { Catalog } from './types';
 const VIEWS: View[] = ['gallery', 'planner', 'worldwide', 'assistant'];
 
 export function App() {
+  const { t } = useI18n();
   const skipStored = prefs.get('skip-intro') === '1';
   const lastView = prefs.get('view') as View | null;
   const [view, setView] = useState<View>(skipStored && lastView && VIEWS.includes(lastView) ? lastView : 'gallery');
@@ -47,7 +49,7 @@ export function App() {
     <div className="ew-app">
       {IS_DEMO && (
         <div className="ew-demo-ribbon" role="note">
-          Offline demo · fictional museum · the ExhibitWeave planning engine runs in your browser. Install the Forge app for Jira and Rovo.
+          {t('app.demoRibbon')}
         </div>
       )}
       <GalleryNavigation view={view} onChange={go} onHero={view === 'gallery'} motionPaused={paused} onToggleMotion={toggleMotion} />

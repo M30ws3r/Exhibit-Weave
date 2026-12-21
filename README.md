@@ -21,7 +21,8 @@ https://github.com/user-attachments/assets/d285c4d5-00ba-4baa-a0f0-7c98e81827ef
 1. Open the [live demo](https://m30ws3r.github.io/Exhibit-Weave/exhibitweave/demo.html) in your browser, or download [demo.html](docs/exhibitweave/demo.html) and open it offline.
 2. Choose **Open exhibition** to check the original run, or **Simulate a two-week extension**.
 3. In **Exposure Planner**, select **+14** and compare the proposed swaps. Try **+7**, **+28** or any number of days, and add late openings.
-4. Open **Exhibitions Worldwide** and **Ask ExhibitWeave** to see the other screens.
+4. Open **Exhibitions Worldwide** and **Ask ExhibitWeave** to see the other screens. Without Rovo, each prepared question opens the matching scenario in Exposure Planner.
+5. Switch the language from the flag menu next to **Gallery**.
 
 The demo is the same screen as the Jira app, and it runs ExhibitWeave's planning engine in your browser. It makes no network requests and no changes to Jira. Jira task creation and the Rovo agent work only in the installed app, and Exhibitions Worldwide shows a dated snapshot of United States results. The museum, collection and exhibition are fictional.
 
@@ -55,18 +56,49 @@ The extension adds **12,150 lx·h** across the three objects if all stay on view
 
 </details>
 
+## Built for Rovo and Atlassian MCP
+
+| Module | What it does |
+| :--- | :--- |
+| **Rovo agent** `ExhibitWeave` | Answers planning questions with five actions: list exhibitions, forecast exposure, suggest substitutes, search exhibitions worldwide and create rotation tasks. |
+| **Rovo MCP server** `ExhibitWeave MCP` | Exposes the four read-only tools to MCP clients. Task creation is not exposed through MCP. |
+| **Rovo skill** `exhibitweave-planner` | Guides the agent step by step: find the exhibition, forecast exposure, then report each object's budget and plan. |
+| **Jira global page** | Exposure Planner, Exhibitions Worldwide and Ask ExhibitWeave, built with Custom UI (React and TypeScript). |
+
+Task creation runs as the signed-in user, so Jira applies that user's own permissions. The agent creates tasks only after the user agrees to the plan and names a Jira project. Rovo features need a site with Rovo enabled. On other sites the Jira page works fully, and the prepared questions open Exposure Planner instead.
+
 ## Exhibitions Worldwide
 
-Search by country and keyword, then switch between **Gallery** and **Table**. The source label distinguishes exhibition schedules from collection records. A historical result can appear in a fresh search, so check the dates and status before treating it as an upcoming show.
+Search **current and upcoming exhibitions** in three countries that publish open, live schedule data, then switch between **Gallery** and **Table**.
+
+| Country | Source | Key |
+| :--- | :--- | :--- |
+| United States | Art Institute of Chicago API | None |
+| France | Paris Open Data — *Que faire à Paris ?* | None |
+| South Korea | 한국문화정보원 한눈에보는문화정보 (data.go.kr 15138937, Open API) | data.go.kr service key |
+
+Japan, Italy, Germany and China are not listed. ExhibitWeave found no open, live exhibition-schedule API for them that it could verify. For loan candidates, the Rovo agent can still search museum collections in Japan (Tokyo Museum Collection), Italy (Europeana) and Germany (Deutsche Digitale Bibliothek). Source details are in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
 The screenshot below uses **preview data** to illustrate the layout. When an image is missing, ExhibitWeave can draw a typographic poster. These posters illustrate records and do not depict the original works.
 
 <details>
 <summary>View the featured exhibition and archive layout</summary>
 
-![Worldwide preview with a generated exhibition poster, source label, historical results and a record with unknown dates](docs/exhibitweave/jira-worldwide.webp)
+![Worldwide preview with a generated exhibition poster, source label and a record with unknown dates](docs/exhibitweave/jira-worldwide.webp)
 
 </details>
+
+## Languages
+
+The interface speaks **27 languages**: all 26 locales Atlassian Forge supports, plus Arabic with a right-to-left layout. Choose one from the round-flag menu beside the **Gallery** tab; it starts in English (US) and remembers your choice. Numbers follow the reader's format, and country and language names come from the browser's own locale data.
+
+Live listings stay in the language their source publishes (English, French or Korean), and the page says so. You can translate them three ways:
+
+- **Rovo (in Jira).** *Translate with Rovo* sends the listings to the ExhibitWeave agent in your language. The prepared questions on **Ask ExhibitWeave** are also sent in your language.
+- **On this device.** In browsers with the built-in Translator API (Chrome desktop), the text is translated locally, for free, with no key.
+- **Your own Gemini key (browser demo only).** The demo ships with no key. A visitor can paste their own; it stays in that tab, is sent only to Google's Gemini API and is never stored. The Jira app never loads this code.
+
+Engine results keep their numbers and dates. Only the wording around them is translated. Object titles and live exhibition names are shown as published.
 
 ## Design: A Day in Light
 
@@ -97,4 +129,25 @@ A compressed [28-second recording](docs/exhibitweave/a-day-in-light-28s.mp4) sho
 
 - **Planning inputs** come from the exhibition schedule, recorded exposure history and object-specific light limits. ExhibitWeave does not measure light or control gallery fixtures.
 - **Curatorial review** remains essential. Confirm the object's availability, physical fit and conservation requirements before moving it.
-- **Access** to Rovo, Jira tasks and external lookups depends on the configured app and connected services. The downloadable sample covers the planning comparison only.
+- **Access** to Rovo, Jira tasks and external lookups depends on the configured app and connected services. The browser demo runs the real planning engine but creates no Jira tasks and has no Rovo agent.
+- **Security** is reviewed against the OWASP Top 10 in [SECURITY.md](SECURITY.md): input validation with zod, prepared SQL statements, AES-256-GCM envelope encryption for sensitive fields with keys held only in encrypted Forge variables, and error messages that expose no technical detail. See [PRIVACY.md](PRIVACY.md) for what the app stores.
+
+## Install and develop
+
+**Install on your Jira site.** Use the installation link on the Codegeist 2026 submission page. Rovo features also need Rovo on that site.
+
+**Build from source.** You need Node.js 22 or later, the Forge CLI and an Atlassian developer account.
+
+```bash
+npm install && npm --prefix custom-ui install
+npm run check                      # type check and 38 unit tests
+npm --prefix custom-ui run build   # Custom UI for the Jira page
+forge register                     # first time only, gives the app its own ID
+forge variables set --encrypt EW_KEK_v1 <base64 key>               # field encryption key
+forge variables set EW_KEK_CURRENT v1                             # active key ID (see SECURITY.md)
+forge variables set --encrypt EW_DATA_GO_KR_SERVICE_KEY <key>      # South Korea schedules
+forge variables set --encrypt EW_EUROPEANA_KEY <key>               # Italy collections
+forge deploy && forge install
+```
+
+`npm --prefix custom-ui run demo` rebuilds the offline [demo.html](docs/exhibitweave/demo.html). Keep keys out of code, chat and commits.

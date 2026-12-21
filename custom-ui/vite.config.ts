@@ -17,5 +17,7 @@ export default defineConfig(({ mode }) => ({
     emptyOutDir: true,
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900,
+    // The demo is inlined into one HTML file, so its language dictionaries go into the single bundle too.
+    rollupOptions: mode === 'demo' ? { output: { inlineDynamicImports: true } } : {},
   },
 }));
