@@ -33,6 +33,7 @@ export async function searchParis(fetcher: Fetcher, query: string, today: string
   ];
 
   let lastStatus = 0;
+  let lastEmpty: SourceResultV2 | undefined;
   for (const a of attempts) {
     const params = new URLSearchParams({ limit: '20', order_by: 'date_start desc', ...a });
     try {
@@ -52,7 +53,11 @@ export async function searchParis(fetcher: Fetcher, query: string, today: string
           untrusted: true as const,
         }))
         .filter((x) => x.title);
-      return { country: 'FR', kind: 'exhibitions', available: true, source: FR_SOURCE, items: items.slice(0, 15) };
+      const result: SourceResultV2 = { country: 'FR', kind: 'exhibitions', available: true, source: FR_SOURCE, items: items.slice(0, 15) };
+      // A filter can be valid yet match nothing (tag renamed or re-spelled): try the next one before giving up.
+      if (items.length > 0) return result;
+      lastEmpty = result;
+      continue;
     } catch (e) {
       // 400 = unknown field in this schema version → try the next filter. Anything else is a real failure.
       if (e instanceof UpstreamError && e.status === 400) {
@@ -62,5 +67,6 @@ export async function searchParis(fetcher: Fetcher, query: string, today: string
       throw e;
     }
   }
+  if (lastEmpty) return { ...lastEmpty, note: term ? undefined : 'No current exhibitions found in the Paris listing right now.' };
   return { country: 'FR', kind: 'exhibitions', available: false, source: FR_SOURCE, note: `Dataset filters rejected (${lastStatus}); schema may have changed.`, items: [] };
 }

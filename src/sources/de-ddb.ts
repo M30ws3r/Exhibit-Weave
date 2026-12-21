@@ -13,6 +13,7 @@ import type { SourceResultV2 } from './registry';
  * (logo linked to the DDB homepage). Media files are NOT CC0 — we show no images, only metadata + a link.
  */
 
+export const DEFAULT_DE_KEYWORD = 'Aquarell';
 export const DE_SOURCE = 'Deutsche Digitale Bibliothek API v2 (museums)';
 export const DDB_HOME = 'https://www.deutsche-digitale-bibliothek.de/';
 const ENDPOINT = 'https://api.deutsche-digitale-bibliothek.de/2/search/index/search/select';
@@ -22,10 +23,10 @@ const SOLR_SPECIAL = /[+\-&|!(){}[\]^"~*?:\\/]/g;
 export async function searchGermany(fetcher: Fetcher, query: string): Promise<SourceResultV2> {
   const attribution = { text: 'Powered by Deutsche Digitale Bibliothek', href: DDB_HOME };
   const base = { country: 'DE' as const, kind: 'collections' as const, source: DE_SOURCE, attribution };
-  const q = cleanText(query, 60).replace(SOLR_SPECIAL, ' ').replace(/\s+/g, ' ').trim();
-  if (!q) {
-    return { ...base, available: true, note: 'Enter a keyword (e.g. Aquarell, Textil, Handschrift) to search museum objects.', items: [] };
-  }
+  const typed = cleanText(query, 60).replace(SOLR_SPECIAL, ' ').replace(/\s+/g, ' ').trim();
+  // With no keyword, show watercolours (the medium most exposed to light) instead of an empty page.
+  const q = typed || DEFAULT_DE_KEYWORD;
+  const note = typed ? undefined : `Showing museum objects for “${DEFAULT_DE_KEYWORD}” (watercolour). Enter a keyword to search.`;
   const params = new URLSearchParams({ q, rows: '15', fq: 'sector_fct:sec_06' });
   const body = JSON.parse(await fetchText(fetcher, `${ENDPOINT}?${params}`, { Accept: 'application/json' }));
   const docs: Record<string, unknown>[] = Array.isArray(body?.response?.docs) ? body.response.docs : [];
@@ -41,5 +42,5 @@ export async function searchGermany(fetcher: Fetcher, query: string): Promise<So
       };
     })
     .filter((x) => x.title);
-  return { ...base, available: true, items };
+  return { ...base, available: true, note, items };
 }

@@ -73,6 +73,18 @@ test('FR: falls back when the tag field name is rejected (taxonomy merge)', asyn
   assert.equal(r.items[0]!.end, '2027-03-01');
 });
 
+test('FR: a valid filter that matches nothing falls through to the next one', async () => {
+  const calls: Call[] = [];
+  const none = JSON.stringify({ results: [] });
+  const body = JSON.stringify({ results: [{ title: 'Exposition Monet', tags: [] }] });
+  const r = await searchParis(fake([{ body: none }, { body: none }, { body }], calls), '', '2026-12-21');
+  assert.equal(calls.length, 3);
+  assert.deepEqual(r.items.map((x) => x.title), ['Exposition Monet']);
+  const empty = await searchParis(fake([{ body: none }, { body: none }, { body: none }]), '', '2026-12-21');
+  assert.equal(empty.available, true);
+  assert.match(empty.note!, /No current exhibitions/);
+});
+
 test('FR: full-text fallback keeps only exhibitions', async () => {
   const body = JSON.stringify({ results: [{ title: 'Concert', tags: ['Musique'] }, { title: 'Grande exposition', tags: [] }] });
   const r = await searchParis(fake([{ status: 400, body: '{}' }, { status: 400, body: '{}' }, { body }]), '', '2026-12-19');
@@ -88,6 +100,10 @@ test('JP: ToMuCo JSON-LD, single object or array, English name preferred', async
   assert.equal(r.items[0]!.url, 'https://museumcollection.tokyo/works/123/');
   const many = await searchJapan(fake([{ body: `[${one},${one}]` }]), '花火');
   assert.equal(many.items.length, 2);
+  const calls: Call[] = [];
+  const dflt = await searchJapan(fake([{ body: one }], calls), '');
+  assert.equal(new URL(calls[0]!.url).searchParams.get('keyword'), '水彩');
+  assert.match(dflt.note!, /水彩/);
 });
 
 test('IT: Europeana with key in header, falls back to wskey on 401', async () => {
@@ -129,8 +145,11 @@ test('DE: DDB v2 museum search, Solr syntax stripped, attribution attached, item
   assert.equal(r.attribution?.text, 'Powered by Deutsche Digitale Bibliothek');
   assert.equal(r.items[0]!.venue, 'Kunsthalle Bremen');
   assert.equal(r.items[0]!.url, 'https://www.deutsche-digitale-bibliothek.de/item/ABCDEFGHIJKLMNOPQRSTUVWXYZ234567');
-  const empty = await searchGermany(fake([{ body }]), '');
-  assert.equal(empty.items.length, 0);
+  const emptyCalls: Call[] = [];
+  const empty = await searchGermany(fake([{ body }], emptyCalls), '');
+  assert.equal(new URL(emptyCalls[0]!.url).searchParams.get('q'), 'Aquarell');
+  assert.equal(empty.items.length, 1);
+  assert.match(empty.note!, /Aquarell/);
 });
 
 test('registry: exhibition schedules ranked current → upcoming → past, with a note when nothing is live', async () => {

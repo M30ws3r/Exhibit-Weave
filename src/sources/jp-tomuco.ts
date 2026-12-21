@@ -12,14 +12,15 @@ import type { SourceResultV2 } from './registry';
  * Responses are JSON-LD (schema.org); a single hit is an object, several hits an array.
  */
 
+export const DEFAULT_JP_KEYWORD = '水彩';
 export const JP_SOURCE = 'Tokyo Museum Collection (ToMuCo) API';
 
 export async function searchJapan(fetcher: Fetcher, query: string): Promise<SourceResultV2> {
   const base = { country: 'JP' as const, kind: 'collections' as const, source: JP_SOURCE };
-  const q = cleanText(query, 60);
-  if (!q) {
-    return { ...base, available: true, note: 'Enter a keyword (e.g. 浮世絵, watercolour) to search collection works.', items: [] };
-  }
+  const typed = cleanText(query, 60);
+  // With no keyword, show watercolours (the medium most exposed to light) instead of an empty page.
+  const q = typed || DEFAULT_JP_KEYWORD;
+  const note = typed ? undefined : `Showing collection works for “${DEFAULT_JP_KEYWORD}” (watercolour). Enter a keyword to search.`;
   const params = new URLSearchParams({ output: 'json', keyword: q, limit: '15' });
   const raw = JSON.parse(await fetchText(fetcher, `https://museumcollection.tokyo/works/?${params}`));
   const rows: Record<string, unknown>[] = Array.isArray(raw) ? raw : raw && typeof raw === 'object' ? [raw] : [];
@@ -39,5 +40,5 @@ export async function searchJapan(fetcher: Fetcher, query: string): Promise<Sour
       };
     })
     .filter((x) => x.title);
-  return { ...base, available: true, items };
+  return { ...base, available: true, note, items };
 }
