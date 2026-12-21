@@ -1,7 +1,9 @@
 
-https://github.com/user-attachments/assets/bae53ce6-9ebe-455f-8d30-7d751ea4cf02
 # Exhibit Weave
 박물관·미술관 전시품의 잔여 노출 예산 및 대체 전시 설계 AI 에이전트
+
+
+https://github.com/user-attachments/assets/9ece3a1a-a58c-4299-beac-ecee2eb44575
 
 
 # ExhibitWeave
@@ -10,9 +12,13 @@ https://github.com/user-attachments/assets/bae53ce6-9ebe-455f-8d30-7d751ea4cf02
 
 ExhibitWeave is an **Atlassian Forge app for Jira and Rovo** that helps museum teams plan exhibition changes. It checks each object's light exposure, identifies when it should come off display, and suggests a replacement that can tell the same part of the story.
 
-https://github.com/user-attachments/assets/d285c4d5-00ba-4baa-a0f0-7c98e81827ef
+
 
 ## What happens if we extend the exhibition by two weeks?
+
+
+https://github.com/user-attachments/assets/ebfc969e-a19a-431d-82a9-b3e18a7bea31
+
 
 **Two objects need to rotate out. The silk panel can stay.** In the sample exhibition, a merchant ledger shows how traders recorded transactions. A ship manifest can take its place because it gives visitors another primary record of the same trade network.
 
@@ -58,6 +64,10 @@ The extension adds **12,150 lx·h** across the three objects if all stay on view
 
 ## Built for Rovo and Atlassian MCP
 
+
+https://github.com/user-attachments/assets/db1b8da5-9e4c-480b-89ee-247d1cf71da2
+
+
 | Module | What it does |
 | :--- | :--- |
 | **Rovo agent** `ExhibitWeave` | Answers planning questions with five actions: list exhibitions, forecast exposure, suggest substitutes, search exhibitions worldwide and create rotation tasks. |
@@ -68,6 +78,10 @@ The extension adds **12,150 lx·h** across the three objects if all stay on view
 Task creation runs as the signed-in user, so Jira applies that user's own permissions. The agent creates tasks only after the user agrees to the plan and names a Jira project. Rovo features need a site with Rovo enabled. On other sites the Jira page works fully, and the prepared questions open Exposure Planner instead.
 
 ## Exhibitions Worldwide
+
+
+https://github.com/user-attachments/assets/91f47efd-61b4-4f4c-bee7-1db24b135583
+
 
 Search **current and upcoming exhibitions** in three countries that publish open, live schedule data, then switch between **Gallery** and **Table**. Type the keyword in any of the 27 interface languages: a built-in glossary of art terms sends each source its own word, so *water lily*, *Seerosen* or *睡蓮* finds 수련 exhibitions in Korea and *nymphéas* in Paris, and Korean, Japanese, Chinese or Arabic searches reach Chicago and Paris in English and French. Words outside the glossary are translated on the device where the browser can (Chrome), and the Rovo agent translates the keyword itself. A word no source can read is left out, and the page says so instead of returning nothing.
 
@@ -101,6 +115,10 @@ Live listings stay in the language their source publishes (English, French or Ko
 Engine results keep their numbers and dates. Only the wording around them is translated. Object titles and live exhibition names are shown as published.
 
 ## Design: A Day in Light
+
+
+https://github.com/user-attachments/assets/287b6c27-6d8a-4eb4-8798-68c315fc49d4
+
 
 *Light changes. Memory remains.*
 
